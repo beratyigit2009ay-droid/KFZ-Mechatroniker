@@ -6,7 +6,7 @@
 <title>Echte Bärliner Augsburg-Haunstetten | Döner heiß vom Spieß</title>
 <script data-sec="testmodus">
 /* --- Testmodus (nur mit ?test in der Adresse): zeigt oben, was ein Tipp trifft, und Fehler – für Bildschirmfotos --- */
-window.EB_VERSION = '2026-12-01b';
+window.EB_VERSION = '2026-12-01c';
 (() => {
   if (!/[?&#]test\b/.test(location.search + location.hash)) return;
   const box = document.createElement('div');
@@ -1549,32 +1549,7 @@ textarea.ab-input{min-height:88px;resize:vertical}
 .ab-form{display:flex;flex-direction:column;gap:26px;max-width:620px}
 .ab-hint{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
 .ab-err{margin:0;min-height:1.4em;font-size:14.5px;font-weight:700;color:#FF8F70}
-/* Schritt 2: per WhatsApp oder direkt hier */
-.ab-how[hidden],.ab-direkt[hidden],.ab-demo[hidden]{display:none}
-.ab-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.ab-way{position:relative;display:flex}
-.ab-way input{position:absolute;opacity:0;width:1px;height:1px}
-.ab-way>span{display:flex;flex:1;flex-direction:column;gap:4px;min-height:84px;padding:14px 16px;border-radius:16px;background:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;transition:background .2s,box-shadow .2s}
-.ab-way b{display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:800}
-.ab-way b svg{flex:none;color:var(--gold)}
-.ab-way small{font-size:13.5px;line-height:1.4;color:var(--muted)}
-.ab-way input:checked+span{background:#2A2117;box-shadow:inset 0 0 0 2px var(--gold)}
-.ab-way input:checked+span small{color:var(--muted-2)}
-.ab-way input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
-.ab-demo{margin-top:10px}
-.ab-demo b{color:var(--gold-hi)}
-.ab-direkt{display:flex;flex-direction:column;gap:26px}
-.ab-check{display:flex;align-items:flex-start;gap:12px;font-size:15.5px;font-weight:600;line-height:1.45;cursor:pointer}
-.ab-check input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--gold);cursor:pointer}
-.ab-check input[aria-invalid="true"]{outline:2px solid #FF8F70;outline-offset:2px}
 .ab-input[aria-invalid="true"]{box-shadow:inset 0 0 0 2px #FF8F70}
-.ab-hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
-.ab-r-d[hidden]{display:none}
-.ab-direct.is-busy{opacity:.7;cursor:progress}
-.ab-send-err:empty{display:none}
-.ab-nw{white-space:nowrap}
-@media (max-width:480px){.ab-way>span{padding:14px}.ab-way b{flex-direction:column;align-items:flex-start;gap:6px}}
-@media (max-width:380px){.ab-ways{grid-template-columns:1fr}.ab-way>span{min-height:0}.ab-way b{flex-direction:row;align-items:center}}
 
 /* Warenkorb */
 .ab-cart{position:sticky;top:0;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:24px;background:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
@@ -2878,7 +2853,6 @@ textarea.ab-input{min-height:88px;resize:vertical}
           <p>Die Website wird über GitHub Pages ausgeliefert (Anbieter: GitHub). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Zugriffsdaten (z.&nbsp;B. IP-Adresse, Zeitpunkt, aufgerufene Seite), um die Website auszuliefern und abzusichern. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Wie lange GitHub diese Daten speichert, steht in der Datenschutzerklärung von GitHub.</p>
           <p>Links zu Google Maps, Lieferdiensten oder Instagram führen zu externen Angeboten. Erst wenn du sie anklickst, gelten deren Datenschutzbestimmungen.</p>
           <p>Bestellen zum Abholen: Deine Auswahl, Abholzeit, dein Name und deine Anmerkung bleiben nur in deinem Browser (bis du den Tab schließt). Die Website speichert und überträgt davon nichts. Erst wenn du auf „Per WhatsApp senden“ tippst, öffnet sich WhatsApp mit dem fertigen Text – und erst wenn du dort sendest, bekommen wir die Nachricht. Dann gelten zusätzlich die Datenschutzhinweise von WhatsApp (Meta). Wir nutzen die Angaben nur, um deine Bestellung zuzubereiten (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO).</p>
-          <p data-direkt-info hidden>Anders bei „Direkt hier“ (ohne WhatsApp): Wenn du auf „Jetzt verbindlich bestellen“ tippst, schickt die Website deine Bestellung mit Vorname, Nachname, Handynummer, E-Mail-Adresse und Anmerkung als WhatsApp-Nachricht an unser Laden-Handy. Dafür nutzen wir den Dienst CallMeBot – deine Angaben gehen dabei über dessen Server und über WhatsApp (Meta). Wir nutzen sie nur für diese Bestellung und für Rückfragen dazu (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO). Damit niemand massenhaft Spaß-Bestellungen schickt, merkt sich dein Browser eine Stunde lang nur die Uhrzeiten deiner Direkt-Bestellungen; an uns geht davon nichts.</p>
           <p>Verantwortlich: Kenan Türkmenoglum, ECHTE BÄRLINER Augsburg-Haunstetten, Albert-Leidl-Straße 6, 86179 Augsburg, Telefon <a href="tel:+491776069870">+49 177 6069870</a>. Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art.&nbsp;15–20 DSGVO), das Recht, der Verarbeitung zu widersprechen (Art.&nbsp;21 DSGVO), sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde, z.&nbsp;B. dem Bayerischen Landesamt für Datenschutzaufsicht (BayLDA).</p>
         </div>
       </details>
@@ -2992,26 +2966,8 @@ textarea.ab-input{min-height:88px;resize:vertical}
               </div>
               <p class="ab-hint ab-time-hint"></p>
             </fieldset>
-            <fieldset class="ab-fs ab-how" hidden>
-              <legend>Wie soll die Bestellung zu uns kommen?</legend>
-              <div class="ab-ways">
-                <label class="ab-way"><input type="radio" name="ab-how" value="wa"><span><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.2c.3 2.4 2.4 4.6 4.9 5.2l1.3-1.3 2 1-.4 1.4c-3.8.5-8.3-3.6-8.1-7.6l1.5-.5 1 2z"/></svg>Per WhatsApp</b><small>Am schnellsten – nur dein Vorname</small></span></label>
-                <label class="ab-way"><input type="radio" name="ab-how" value="direkt"><span><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Direkt hier</b><small>Ohne WhatsApp – mit Name, Handy und <span class="ab-nw">E-Mail</span></small></span></label>
-              </div>
-              <p class="ab-hint ab-demo" hidden><b>Vorschau:</b> „Direkt hier“ kannst du ausprobieren – gesendet wird dabei nichts.</p>
-            </fieldset>
-            <label class="ab-field"><span class="ab-name-l">Dein Name</span><input class="ab-input ab-name" type="text" name="name" autocomplete="given-name" maxlength="40" required></label>
-            <div class="ab-direkt" hidden>
-              <label class="ab-field"><span>Nachname</span><input class="ab-input ab-last" type="text" name="nachname" autocomplete="family-name" maxlength="40"></label>
-              <label class="ab-field"><span>Handynummer <small>für Rückfragen</small></span><input class="ab-input ab-phone" type="tel" name="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="z. B. 0176 12345678"></label>
-              <label class="ab-field"><span>E-Mail</span><input class="ab-input ab-mail" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="z. B. name@beispiel.de"></label>
-            </div>
+            <label class="ab-field"><span>Dein Name</span><input class="ab-input ab-name" type="text" name="name" autocomplete="given-name" maxlength="40" required></label>
             <label class="ab-field"><span>Anmerkung <small>(optional)</small></span><textarea class="ab-input ab-notes" name="note" maxlength="160" rows="3" placeholder="z. B. Besteck dazu, Soße separat"></textarea></label>
-            <div class="ab-direkt" hidden>
-              <label class="ab-check"><input type="checkbox" class="ab-ok"><span>Ich hole die Bestellung zur gewählten Zeit ab und bezahle im Laden.</span></label>
-              <p class="ab-hint">Deine Angaben bekommt nur unser Laden-Handy – für diese eine Bestellung und falls wir kurz zurückrufen müssen.</p>
-              <label class="ab-hp" aria-hidden="true">Bitte leer lassen<input type="text" name="eb_hp" tabindex="-1" autocomplete="off"></label>
-            </div>
             <p class="ab-err" role="alert"></p>
             <button class="ab-link" type="button" data-ab-go="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Zurück zur Auswahl</button>
           </form>
@@ -3027,16 +2983,12 @@ textarea.ab-input{min-height:88px;resize:vertical}
             <dl class="ab-r-meta">
               <dt>Abholung</dt><dd class="ab-r-time"></dd>
               <dt>Name</dt><dd class="ab-r-name"></dd>
-              <dt class="ab-r-d">Handy</dt><dd class="ab-r-d ab-r-tel"></dd>
-              <dt class="ab-r-d">E-Mail</dt><dd class="ab-r-d ab-r-mail"></dd>
               <dt class="ab-r-note-t">Anmerkung</dt><dd class="ab-r-note"></dd>
             </dl>
             <p class="ab-r-foot">Bezahlt wird beim Abholen im Laden.</p>
           </div>
           <div class="ab-send">
             <a class="btn ab-wa" href="#" target="_blank" rel="noopener" data-ab-send hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.2c.3 2.4 2.4 4.6 4.9 5.2l1.3-1.3 2 1-.4 1.4c-3.8.5-8.3-3.6-8.1-7.6l1.5-.5 1 2z"/></svg>Per WhatsApp senden</a>
-            <button class="btn btn-gold ab-direct" type="button" data-ab-direct hidden>Jetzt verbindlich bestellen</button>
-            <p class="ab-err ab-send-err" role="alert"></p>
             <div class="ab-send-more">
               <a class="ab-link js-tel" href="#" data-ab-tel hidden>Oder anrufen und vorlesen</a>
               <button class="ab-link" type="button" data-ab-copy>Text kopieren</button>
@@ -3051,7 +3003,7 @@ textarea.ab-input{min-height:88px;resize:vertical}
           <div class="ab-done">
             <span class="ab-done-ico" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
             <h3 class="ab-h" id="ab-h4">Fast geschafft!</h3>
-            <p class="ab-lead ab-done-lead">Tipp in WhatsApp noch auf <b>Senden</b> – dann ist deine Bestellung bei uns.</p>
+            <p class="ab-lead">Tipp in WhatsApp noch auf <b>Senden</b> – dann ist deine Bestellung bei uns.</p>
             <div class="ab-r-no">Deine Bestell-Nr.<strong class="ab-code">EB-0000</strong></div>
             <div class="ab-done-acts">
               <button class="btn btn-gold" type="button" data-ab-close>Zurück zur Website</button>
@@ -3149,11 +3101,6 @@ const CONFIG = {
   // Solange sie leer ist, zeigt die Seite am Ende den Bestellzettel zum Vorzeigen an der Theke.
   whatsapp: '+49 177 6069870',   // z. B. '+49 170 1234567' – leer lassen, dann gibt es am Ende einen Bestellzettel für die Theke
   abholVorlauf: 20,       // frühestens so viele Minuten nach der Bestellung abholen
-  // „Direkt hier bestellen“ (ohne WhatsApp beim Kunden): Kunden geben Vorname, Nachname, Handynummer und E-Mail an,
-  // die Bestellung kommt trotzdem als WhatsApp-Nachricht auf die Nummer oben – verschickt über den Dienst CallMeBot.
-  // Dafür einmal auf callmebot.com mit dieser Nummer freischalten und den Schlüssel (API-Key) hier eintragen.
-  // Leer = Kunden bestellen nur „Per WhatsApp“.
-  direkt: { apikey: '', maxSumme: 100, proStunde: 3 },   // maxSumme: größere Bestellungen nur per WhatsApp · proStunde: pro Gerät
   lieferdienstUrl: '',    // z. B. Link zu Lieferando / Wolt / Uber Eats
   lieferdienstName: '',   // z. B. 'Lieferando' (Button heißt dann „Über Lieferando bestellen“)
   instagramUrl: '',       // z. B. 'https://www.instagram.com/...'
@@ -4572,31 +4519,12 @@ function ebAb(key) {
     $$('.ab-r-no').forEach((e) => { e.hidden = true; });
   }
 
-  /* „Direkt hier“ bestellen (ohne WhatsApp beim Kunden): Die Bestellung geht über CallMeBot als WhatsApp-Nachricht
-     an die Laden-Nummer – nur wenn dafür ein Schlüssel eingetragen ist (in der Vorschau wird es nur ausprobiert). */
-  const DK = C.direkt || {};
-  const DEMO = !!DK.vorschau;
-  const DKEY = String(DK.apikey || '').trim();
-  const direktOn = !!waDigits && (DEMO || !!DKEY);
-  const DMAX = num(DK.maxSumme) || 100;                      // „Direkt“ nur bis zu diesem Betrag – größere Bestellungen per WhatsApp
-  const DHOUR = Math.max(1, Math.round(+DK.proStunde) || 3);  // höchstens so viele Direkt-Bestellungen pro Stunde von einem Gerät
-  document.querySelectorAll('[data-direkt-info]').forEach((p) => { p.hidden = !direktOn; });
-  /* Gegen Spaß-Bestellungen: nur die Uhrzeiten der letzten Direkt-Bestellungen, eine Stunde lang, in diesem Browser */
-  const sentLog = () => {
-    try { const a = JSON.parse(localStorage.getItem('eb-direkt') || '[]'); return Array.isArray(a) ? a.filter((t) => +t > 0 && Date.now() - t < 36e5) : []; } catch (e) { return []; }
-  };
-  const logSent = () => { try { localStorage.setItem('eb-direkt', JSON.stringify(sentLog().concat(Date.now()))); } catch (e) { /* egal */ } };
-
   /* Zustand: bleibt nur in diesem Tab (sessionStorage), damit beim Neuladen nichts verloren geht */
-  const fresh = () => ({ cart: [], time: '', own: '', name: '', note: '', code: '', how: 'wa', last: '', tel: '', mail: '', ok: false });
+  const fresh = () => ({ cart: [], time: '', own: '', name: '', note: '', code: '' });
   let S = fresh();
   try { const saved = JSON.parse(sessionStorage.getItem('eb-abholung') || 'null'); if (saved && Array.isArray(saved.cart)) S = Object.assign(S, saved); } catch (e) { /* kein Speicher: egal */ }
   const save = () => { try { sessionStorage.setItem('eb-abholung', JSON.stringify(S)); } catch (e) { /* egal */ } };
   S.cart = S.cart.map(norm).filter(Boolean);
-  if (!direktOn || S.how !== 'direkt') S.how = 'wa';
-  const direkt = () => S.how === 'direkt' && direktOn;
-  /* Neue Bestellung: Warenkorb leer, die eigenen Angaben bleiben (nur in diesem Tab) */
-  const restart = () => { const k = { name: S.name, last: S.last, tel: S.tel, mail: S.mail, how: S.how }; S = Object.assign(fresh(), k); save(); };
 
   /* Öffnungszeiten (deutsche Zeit) → Abholzeiten in 15-Minuten-Schritten */
   const DAYKEYS = ['so', 'mo', 'di', 'mi', 'do', 'fr', 'sa'];
@@ -5061,12 +4989,9 @@ function ebAb(key) {
     if (g && !g.disabled) g.click();
   });
 
-  /* Schritt 2: Abholzeit, wie die Bestellung zu uns kommt, Name (bei „Direkt hier“ mit Nachname, Handy und E-Mail) */
+  /* Schritt 2: Abholzeit, Name */
   const times = $('.ab-times'), own = $('.ab-own'), ownIn = $('.ab-time'), hint = $('.ab-time-hint'), err = $('.ab-form .ab-err');
   const nameIn = $('.ab-name'), noteIn = $('.ab-notes');
-  const howFs = $('.ab-how'), lastIn = $('.ab-last'), telIn = $('.ab-phone'), mailIn = $('.ab-mail'), okIn = $('.ab-ok'), hpIn = $('.ab-hp input');
-  const LEAD2 = $('#ab-h2 + .ab-lead').textContent;
-  let shown2 = 0;                                                  // wann Schritt 2 aufging (Bots sind schneller als Menschen)
   const radio = (value, main, sub, cls) => {
     const l = el('label', cls || ''), i = el('input'), s = el('span');
     i.type = 'radio'; i.name = 'ab-time'; i.value = value; i.checked = S.time === value;
@@ -5074,13 +4999,6 @@ function ebAb(key) {
     s.append(main);
     l.append(i, s);
     return l;
-  };
-  const setHow = () => {
-    const d = direkt();
-    $$('input[name="ab-how"]', howFs).forEach((i) => { i.checked = i.value === S.how; });
-    $$('.ab-direkt').forEach((b) => { b.hidden = !d; });
-    $('.ab-name-l').textContent = d ? 'Vorname' : 'Dein Name';
-    [lastIn, telIn, mailIn].forEach((i) => { i.required = d; });
   };
   const renderTimes = () => {
     const sl = slots(), kids = [];
@@ -5112,80 +5030,30 @@ function ebAb(key) {
     hint.textContent = known
       ? (sl.groups.length || sl.asap ? 'Frühestens ' + LEAD + ' Minuten nach deiner Bestellung.' : 'Gerade sind keine Abholzeiten möglich – schau später nochmal vorbei.')
       : 'Frühestens ' + LEAD + ' Minuten nach deiner Bestellung.';
-    howFs.hidden = !direktOn;
-    $('.ab-demo', howFs).hidden = !DEMO;
-    $('#ab-h2 + .ab-lead').textContent = direktOn ? 'Such dir eine Zeit aus – und ob die Bestellung per WhatsApp kommt oder direkt hier.' : LEAD2;
     nameIn.value = S.name; noteIn.value = S.note;
-    lastIn.value = S.last; telIn.value = S.tel; mailIn.value = S.mail; okIn.checked = !!S.ok;
-    setHow();
-    $$('[aria-invalid]', $('.ab-form')).forEach((i) => i.setAttribute('aria-invalid', 'false'));
     err.textContent = '';
-    shown2 = Date.now();
   };
   times.addEventListener('change', (e) => { S.time = e.target.value; own.hidden = S.time !== 'own'; if (S.time === 'own') ownIn.focus(); err.textContent = ''; save(); });
   ownIn.addEventListener('input', () => { S.own = ownIn.value; err.textContent = ''; save(); });
-  howFs.addEventListener('change', (e) => {
-    if (e.target.name !== 'ab-how') return;
-    S.how = e.target.value === 'direkt' ? 'direkt' : 'wa';
-    setHow(); err.textContent = ''; save();
-  });
-  /* Eingaben merken; eine Fehlermarkierung verschwindet, sobald man das Feld korrigiert */
-  [[nameIn, 'name'], [lastIn, 'last'], [telIn, 'tel'], [mailIn, 'mail'], [noteIn, 'note']].forEach(([inp, k]) => inp.addEventListener('input', () => {
-    S[k] = inp.value;
-    if (inp.getAttribute('aria-invalid') === 'true') { inp.setAttribute('aria-invalid', 'false'); err.textContent = ''; }
-    save();
-  }));
-  okIn.addEventListener('change', () => { S.ok = okIn.checked; if (okIn.checked) { okIn.setAttribute('aria-invalid', 'false'); err.textContent = ''; } save(); });
-
-  /* Prüfen, ob die Angaben echt aussehen – eine Website ohne eigenen Server kann nicht mehr tun */
-  const nameOk = (v) => v.replace(/[\s.'’-]/g, '').length >= 2 && !/[\d@<>_=+*#/\\|{}[\]:;!?$%&()"]/.test(v);
-  const telNorm = (v) => { let d = String(v || '').replace(/[^\d+]/g, ''); if (d.startsWith('00')) d = '+' + d.slice(2); return d; };
-  const telOk = (v) => {
-    const d = telNorm(v), digits = d.replace(/\D/g, '');
-    return /^(\+|0)\d+$/.test(d) && digits.length >= 10 && digits.length <= 15 && !/^(\d)\1+$/.test(digits.replace(/^(49|0)/, ''));
-  };
-  const mailOk = (v) => /^[^\s@]{1,64}@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}$/.test(v) && !/\.\./.test(v) && !/@(example|beispiel|test)\./i.test(v);
-  const telShow = (v) => { const d = telNorm(v); return d.startsWith('0') ? '+49' + d.slice(1) : d; };
-  const fullName = () => (direkt() ? S.name + ' ' + S.last : S.name).trim();
-  /* „Direkt hier“: Betrag und Anzahl pro Stunde – sonst lieber per WhatsApp */
-  const direktStop = () => {
-    const sum = total();
-    if (sum != null && sum > DMAX) return 'Direkt hier geht bis ' + euro(DMAX) + '. Für größere Bestellungen nimm bitte WhatsApp – dann können wir kurz Rücksprache halten.';
-    if (!DEMO && sentLog().length >= DHOUR) return 'Von diesem Gerät kamen in der letzten Stunde schon ' + DHOUR + ' Direkt-Bestellungen. Weitere bitte per WhatsApp.';
-    return '';
-  };
-
+  nameIn.addEventListener('input', () => { S.name = nameIn.value; if (nameIn.value.trim()) { err.textContent = ''; nameIn.setAttribute('aria-invalid', 'false'); } save(); });
+  noteIn.addEventListener('input', () => { S.note = noteIn.value; save(); });
   const check = () => {
     S.name = nameIn.value.trim(); S.note = noteIn.value.trim();
-    S.last = lastIn.value.trim(); S.tel = telIn.value.trim(); S.mail = mailIn.value.trim(); S.ok = okIn.checked;
-    $$('[aria-invalid]', $('.ab-form')).forEach((i) => i.setAttribute('aria-invalid', 'false'));
-    let msg = '', at = null, inp = null;
-    const fail = (m, input, anchor) => { if (!msg) { msg = m; inp = input; at = anchor || input.closest('.ab-field, .ab-check, .ab-fs'); } };
-    if (!S.time) fail('Bitte such dir eine Abholzeit aus.', times.querySelector('input') || times, times.closest('.ab-fs'));
+    let msg = '';
+    if (!S.time) msg = 'Bitte such dir eine Abholzeit aus.';
     else if (S.time === 'own') {
       const m = /^(\d{2}):(\d{2})$/.exec(S.own || '');
       const earliest = berlin().min + LEAD;
-      if (!m) fail('Bitte gib eine Uhrzeit ein.', ownIn, times.closest('.ab-fs'));
-      else if (+m[1] * 60 + +m[2] < earliest) fail('Bitte frühestens ' + hhmm(Math.min(up15(earliest), 1435)) + ' Uhr – wir brauchen ein paar Minuten.', ownIn, times.closest('.ab-fs'));
+      if (!m) msg = 'Bitte gib eine Uhrzeit ein.';
+      else if (+m[1] * 60 + +m[2] < earliest) msg = 'Bitte frühestens ' + hhmm(Math.min(up15(earliest), 1435)) + ' Uhr – wir brauchen ein paar Minuten.';
     }
-    const d = direkt();
-    if (d) { const stop = direktStop(); if (stop) fail(stop, $('input[value="wa"]', howFs), howFs); }
-    if (!S.name) fail(d ? 'Bitte sag uns deinen Vornamen.' : 'Bitte sag uns deinen Namen.', nameIn);
-    else if (d && !nameOk(S.name)) fail('Bitte schreib deinen Vornamen aus – ohne Zahlen und Zeichen.', nameIn);
-    if (d) {
-      if (!S.last) fail('Bitte gib auch deinen Nachnamen an.', lastIn);
-      else if (!nameOk(S.last)) fail('Bitte schreib deinen Nachnamen aus – ohne Zahlen und Zeichen.', lastIn);
-      if (!S.tel) fail('Bitte gib deine Handynummer an – nur falls wir kurz zurückrufen müssen.', telIn);
-      else if (!telOk(S.tel)) fail('Bitte prüf deine Handynummer, z. B. 0176 12345678.', telIn);
-      if (!S.mail) fail('Bitte gib deine E-Mail-Adresse an.', mailIn);
-      else if (!mailOk(S.mail)) fail('Bitte prüf deine E-Mail-Adresse, z. B. name@beispiel.de.', mailIn);
-      if (!S.ok) fail('Bitte bestätige, dass du die Bestellung abholst und im Laden bezahlst.', okIn);
-    }
+    const timeErr = !!msg;
+    if (!msg && !S.name) msg = 'Bitte sag uns deinen Namen.';
     err.textContent = msg;
+    nameIn.setAttribute('aria-invalid', String(!!msg && !timeErr));
     if (msg) {
-      if (inp && inp.tagName === 'INPUT' && inp.type !== 'radio') inp.setAttribute('aria-invalid', 'true');
-      if (at) at.after(err);                                          // die Meldung steht direkt unter dem Feld
-      if (inp && inp.focus) inp.focus({ preventScroll: true });
+      (timeErr ? times.closest('.ab-fs') : nameIn.closest('.ab-field')).after(err);   // die Meldung steht direkt unter dem Feld
+      (!timeErr ? nameIn : S.time === 'own' ? ownIn : times.querySelector('input')).focus({ preventScroll: true });
       err.scrollIntoView({ block: 'center' });
     }
     save();
@@ -5196,115 +5064,66 @@ function ebAb(key) {
   /* Schritt 3: Bestellzettel, Nachricht, Absenden */
   /* Der Bestellschein, wie er bei euch in WhatsApp ankommt (*fett* ist WhatsApp-Formatierung) */
   const plain = (t) => String(t || '').replace(/[*_~`]/g, '').trim();      // Eingaben dürfen die Formatierung nicht stören
-  const message = (viaWa) => {                                         // viaWa: der Kunde schickt es selbst per WhatsApp
+  const message = () => {
     const rule = '––––––––––––––––––';
-    const sum = total(), d = direkt(), web = d && !viaWa;
-    const lines = [web ? '*WEBSITE-BESTELLUNG · ZUM ABHOLEN*' : '*BESTELLSCHEIN · ZUM ABHOLEN*', 'Echte Bärliner Haunstetten · Nr. *' + S.code + '*', rule];
+    const sum = total();
+    const lines = ['*BESTELLSCHEIN · ZUM ABHOLEN*', 'Echte Bärliner Haunstetten · Nr. *' + S.code + '*', rule];
     S.cart.forEach((it, i) => {
       if (i) lines.push('');
-      const l = line(it), dt = details(it);
+      const l = line(it), d = details(it);
       lines.push('*' + it.qty + '× ' + plain(title(it)) + '*' + (l != null ? ' · ' + euro(l) : ''));
-      if (dt) lines.push(dt);
+      if (d) lines.push(d);
     });
-    lines.push(rule, 'Abholung: *' + timeLabel() + '*', 'Name: *' + plain(fullName()) + '*');
-    if (d) lines.push('Handy: ' + telShow(S.tel), 'E-Mail: ' + plain(S.mail));
+    lines.push(rule, 'Abholung: *' + timeLabel() + '*', 'Name: *' + plain(S.name) + '*');
     if (S.note) lines.push('Anmerkung: ' + plain(S.note));
     if (sum != null) lines.push('Summe laut Speisekarte: *' + euro(sum) + '*');
     lines.push('Bezahlt wird beim Abholen.');
-    if (web) lines.push(rule, 'Direkt über die Website bestellt. Antworten in diesem Chat kommen beim Kunden nicht an – bei Fragen bitte die Handynummer anrufen.');
     return lines.join('\n');
   };
-  const dBtn = $('[data-ab-direct]'), dErr = $('.ab-send-err'), D_LABEL = dBtn.textContent;
-  const resetDirect = () => { dBtn.disabled = false; dBtn.textContent = D_LABEL; dBtn.classList.remove('is-busy'); dErr.textContent = ''; };
   const renderReceipt = () => {
     if (!S.code) S.code = 'EB-' + String(Math.floor(1000 + Math.random() * 9000));
-    const d = direkt();
     $$('.ab-code').forEach((c) => { c.textContent = S.code; });
     $('.ab-r-items').replaceChildren(...S.cart.map((it) => {
       const li = el('li');
-      const l = line(it), dt = details(it);
+      const l = line(it), d = details(it);
       li.append(el('b', '', it.qty + '×'), el('span', '', title(it)), el('em', '', l != null ? euro(l) : ''));
-      if (dt) li.append(el('p', '', dt));
+      if (d) li.append(el('p', '', d));
       return li;
     }));
     $('.ab-r-time').textContent = timeLabel();
-    $('.ab-r-name').textContent = fullName();
-    $('.ab-r-tel').textContent = d ? S.tel : '';
-    $('.ab-r-mail').textContent = d ? S.mail : '';
-    $$('.ab-r-d').forEach((x) => { x.hidden = !d; });
+    $('.ab-r-name').textContent = S.name;
     $('.ab-r-note').textContent = S.note;
     $('.ab-r-note').hidden = $('.ab-r-note-t').hidden = !S.note;
     const sum = total();
     $('.ab-r-foot').textContent = sum != null ? 'Summe laut Speisekarte: ' + euro(sum) + '. Bezahlt wird beim Abholen im Laden.' : 'Bezahlt wird beim Abholen im Laden.';
-    if (waDigits) $('#ab-h3 + .ab-lead').textContent = d ? 'So kommt deine Bestellung bei uns an. Mit dem Knopf unten ist sie verbindlich bestellt.' : 'So kommt deine Bestellung bei uns an.';
-    const text = message(true);
+    const text = message();
     const send = $('[data-ab-send]'), tel = $('[data-ab-tel]');
     if (waDigits) {
       send.href = $('[data-ab-again]').href = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(text);
       /* Handy: WhatsApp direkt öffnen statt erst einen neuen Tab (in eingebetteten Ansichten bleibt es ein neuer Tab) */
       let top = true; try { top = window.top === window.self; } catch (e) { top = false; }
-      const coarse = top && window.matchMedia('(pointer: coarse)').matches;
-      [send, $('[data-ab-again]')].forEach((a) => { if (coarse) a.removeAttribute('target'); else a.target = '_blank'; });
+      const direct = top && window.matchMedia('(pointer: coarse)').matches;
+      [send, $('[data-ab-again]')].forEach((a) => { if (direct) a.removeAttribute('target'); else a.target = '_blank'; });
     }
-    send.hidden = !waDigits || d;
-    $('[data-ab-direct]').hidden = !d;
-    $('[data-ab-copy]').hidden = d;
-    resetDirect();
+    send.hidden = !waDigits;
     $('[data-ab-nosend]').hidden = !!waDigits;
     tel.hidden = !C.telefon;
     save();
   };
-
-  /* Fertig-Seite: bei WhatsApp „noch auf Senden tippen“, bei „Direkt hier“ ist die Bestellung schon raus */
-  const doneH = $('#ab-h4'), doneLead = $('.ab-done-lead'), DONE_H = doneH.textContent, DONE_LEAD = doneLead.innerHTML;
-  const done = (viaDirekt, info) => {
-    go(4);
-    doneH.textContent = viaDirekt ? (DEMO ? 'So sähe es aus' : 'Bestellung ist raus!') : DONE_H;
-    if (viaDirekt) doneLead.textContent = (DEMO ? 'Vorschau – gesendet wurde nichts. ' : '') + 'Danke, ' + info.name + '! Deine Bestellung ist abgeschickt. Abholung: ' + info.when + ' – bezahlt wird im Laden. Falls etwas unklar ist, rufen wir dich kurz an.';
-    else doneLead.innerHTML = DONE_LEAD;
-    $('[data-ab-again]').hidden = viaDirekt;
-    restart(); renderCart();
-  };
-  $('[data-ab-send]').addEventListener('click', () => setTimeout(() => done(false), 300));
-
-  /* „Jetzt verbindlich bestellen“: schickt den Bestellschein über CallMeBot an die Laden-Nummer.
-     Die Antwort kann eine Website ohne Server nicht lesen – ein Netzwerkfehler wird aber erkannt. */
-  const ping = (url) => new Promise((ok, fail) => {
-    if (window.fetch) {
-      let ctl = null; try { ctl = new AbortController(); } catch (e) { /* alter Browser */ }
-      const t = setTimeout(() => { if (ctl) ctl.abort(); fail(); }, 20000);
-      fetch(url, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
-        .then(() => { clearTimeout(t); ok(); }, () => { clearTimeout(t); fail(); });
-    } else { const img = new Image(); img.onload = img.onerror = () => ok(); img.src = url; }
-  });
-  dBtn.addEventListener('click', () => {
-    if (dBtn.disabled || !direkt()) return;
-    const stop = direktStop();
-    if (stop) { dErr.textContent = stop; return; }
-    const info = { name: S.name, when: timeLabel() };
-    const bot = !!hpIn.value || Date.now() - shown2 < 3000;     // verstecktes Feld ausgefüllt oder in unter 3 Sekunden durch: kein Mensch
-    dBtn.disabled = true; dBtn.classList.add('is-busy'); dBtn.textContent = 'Wird gesendet …'; dErr.textContent = '';
-    if (bot || DEMO) { setTimeout(() => done(true, info), 900); return; }
-    const url = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent('+' + waDigits) + '&text=' + encodeURIComponent(message()) + '&apikey=' + encodeURIComponent(DKEY);
-    ping(url).then(() => { logSent(); done(true, info); }, () => {
-      resetDirect();
-      dErr.textContent = 'Das hat gerade nicht geklappt – bist du online? Versuch es nochmal oder schick die Bestellung per WhatsApp.';
-      $('[data-ab-send]').hidden = false;
-    });
-  });
+  $('[data-ab-send]').addEventListener('click', () => setTimeout(() => { go(4); const name = S.name; S = fresh(); S.name = name; save(); renderCart(); }, 300));
   $('[data-ab-copy]').addEventListener('click', () => {
-    const text = message(true);
-    const ok = () => toast('Bestellung kopiert');
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, () => fallbackCopy(text, ok));
-    else fallbackCopy(text, ok);
+    const text = message();
+    const done = () => toast('Bestellung kopiert');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+    else fallbackCopy(text, done);
   });
-  const fallbackCopy = (text, ok) => {
+  const fallbackCopy = (text, done) => {
     const t = el('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
     dlg.append(t); t.select();
-    try { if (document.execCommand('copy')) ok(); } catch (e) { /* egal */ }
+    try { if (document.execCommand('copy')) done(); } catch (e) { /* egal */ }
     t.remove();
   };
-  $('[data-ab-new]').addEventListener('click', () => { restart(); go(1); });
+  $('[data-ab-new]').addEventListener('click', () => { const name = S.name; S = fresh(); S.name = name; go(1); });
 
   /* ---------- Öffnen und Schließen (#speisekarte oder #abholung in der Adresse, Zurück-Taste schließt) ---------- */
   const HASHES = ['#abholung', '#speisekarte'];
