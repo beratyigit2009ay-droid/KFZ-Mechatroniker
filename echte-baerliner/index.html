@@ -6,7 +6,7 @@
 <title>Echte Bärliner Augsburg-Haunstetten | Döner heiß vom Spieß</title>
 <script data-sec="testmodus">
 /* --- Testmodus (nur mit ?test in der Adresse): zeigt oben, was ein Tipp trifft, und Fehler – für Bildschirmfotos --- */
-window.EB_VERSION = '2026-11-05a';
+window.EB_VERSION = '2026-12-01a';
 (() => {
   if (!/[?&#]test\b/.test(location.search + location.hash)) return;
   const box = document.createElement('div');
@@ -34,11 +34,11 @@ window.EB_VERSION = '2026-11-05a';
 <meta name="description" content="Echte Bärliner in Augsburg-Haunstetten: Berliner Döner frisch vom Spieß – im Brot, in der Box oder auf dem Teller. Albert-Leidl-Straße 6, 86179 Augsburg.">
 <meta name="theme-color" content="#0F0E0C">
 <meta name="color-scheme" content="dark">
-<!-- TODO: Sobald die Domain feststeht, hier eintragen:
-     <link rel="canonical" href="https://www.eure-domain.de/" />
-     <meta property="og:url" content="https://www.eure-domain.de/" />
-     <meta property="og:image" content="https://www.eure-domain.de/og.jpg" />  (Bild 1200×630, dann twitter:card auf summary_large_image)
-     und im JSON-LD unten "url" und "image" ergänzen. -->
+<link rel="canonical" href="https://echteberliner.site/">
+<meta property="og:url" content="https://echteberliner.site/">
+<!-- TODO: Vorschaubild für geteilte Links (1200×630) als og.jpg hochladen, dann hier eintragen:
+     <meta property="og:image" content="https://echteberliner.site/og.jpg" />  (und twitter:card auf summary_large_image)
+     und im JSON-LD unten "image" ergänzen. -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Echte Bärliner Augsburg-Haunstetten">
@@ -51,6 +51,7 @@ window.EB_VERSION = '2026-11-05a';
   "@context": "https://schema.org",
   "@type": "Restaurant",
   "name": "Echte Bärliner Augsburg-Haunstetten",
+  "url": "https://echteberliner.site/",
   "servesCuisine": "Döner",
   "address": {
     "@type": "PostalAddress",
