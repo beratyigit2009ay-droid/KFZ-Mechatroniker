@@ -6,7 +6,7 @@
 <title>Echte Bärliner Augsburg-Haunstetten | Döner heiß vom Spieß</title>
 <script data-sec="testmodus">
 /* --- Testmodus (nur mit ?test in der Adresse): zeigt oben, was ein Tipp trifft, und Fehler – für Bildschirmfotos --- */
-window.EB_VERSION = '2026-12-01c';
+window.EB_VERSION = '2026-12-08a';
 (() => {
   if (!/[?&#]test\b/.test(location.search + location.hash)) return;
   const box = document.createElement('div');
@@ -1657,6 +1657,65 @@ textarea.ab-input{min-height:88px;resize:vertical}
 @media (max-width:360px){.ab-title h2{font-size:15px}.ab-ico{width:42px;height:42px}.ab-ico svg{width:32px;height:32px}.ab-rt strong{font-size:15.5px}.ab-sh-foot{gap:10px}.ab-sh-foot .ab-qty{gap:2px}.ab-sh-foot .ab-qty button{width:36px}.ab-sh-foot .ab-qty output{min-width:16px}.ab-sh-foot .btn{padding:0 10px;font-size:14.5px}.ab-sh-tt h3{font-size:18px}.ab-sh-ico{width:50px;height:50px}.ab-sh-ico svg{width:38px;height:38px}.ab-bar-n small{display:none}.ab-bar .btn{padding:0 12px;font-size:15px}.ab-steps li{font-size:0;gap:0;padding:4px}.ab-steps li[aria-current="step"]{font-size:13px;gap:6px;padding:4px 10px 4px 4px}}
 @media (prefers-reduced-motion:reduce){.ab[open],.ab-sheet[open]{animation:none}.ab-row,.ab-form-b,.ab-toast{transition:none}}
 .ab-sum>span:last-child{white-space:nowrap}
+/* ===== Ganze Speisekarte: Rubriken mit Bild, kompakte Listen, Allergene ===== */
+.ab-rt small:empty{display:none}
+.ab-cats button.is-on{background:var(--gold);color:var(--ink);box-shadow:none}
+.ab-sec{margin-top:40px}
+.ab-sec-hd{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.ab-sec-h .ab-sec-hd{margin-bottom:0}
+.ab-sec-ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#2A2117;color:var(--gold-hi);box-shadow:inset 0 0 0 1px rgba(217,169,58,.35)}
+.ab-sec-ico svg{width:38px;height:38px}
+.ab-sec-t{margin:0;font-size:22px;font-weight:900;font-stretch:112%;line-height:1.15;color:var(--paper)}
+.ab-sec-i{margin:3px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
+.ab-sub-sec[hidden]{display:none}
+.ab-sub-sec+.ab-sub-sec{margin-top:22px}
+.ab-sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ab-sub small{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
+/* Lange Listen: eine Karte mit Trennlinien statt vieler Kacheln */
+.ab-clist{gap:0;border-radius:18px;background:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.ab-clist:empty{display:none}
+.ab-list+.ab-clist{margin-top:8px}
+.ab-clist+.ab-feature{margin-top:10px}
+.ab-row.is-c{align-items:flex-start;gap:12px;min-height:0;padding:13px 12px 13px 14px;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--line)}
+.ab-row.is-c:first-child{border-top:0}
+.ab-row.is-c:has(.ab-go):hover{background:rgba(245,240,230,.035);box-shadow:none}
+.ab-row.is-c .ab-go::after{border-radius:0}
+.ab-row.is-c:has(.ab-go:active){background:#2A2117;box-shadow:none}
+.ab-nr{flex:none;width:38px;padding-top:2px;font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;color:var(--gold);font-variant-numeric:tabular-nums}
+.ab-row.is-c .ab-rt strong{font-size:16px;font-weight:800}
+.ab-row.is-c .ab-rp{padding-top:1px;line-height:1.5}
+.ab-row.is-c>.ab-plus,.ab-row.is-c>.ab-step,.ab-row.is-c>.ab-incart{align-self:center}
+.ab-row.is-c .ab-plus{width:40px;height:40px;font-size:22px}
+.ab-rt .ab-al{margin-top:2px;font-size:11.5px;letter-spacing:.02em;color:var(--muted);opacity:.85}
+.ab-ft-nr{font-size:12.5px;font-weight:800;color:var(--gold)}
+.ab-ft .ab-al{font-size:11.5px;color:var(--muted)}
+.ab-al-note{font-size:12.5px}
+.ab-al-note:empty{display:none}
+.ab-wahl{display:flex;flex-direction:column;gap:18px}
+.ab-wahl[hidden]{display:none}
+.ab-opt input:disabled+span{opacity:.4;cursor:not-allowed}
+.ab-ex-hint{margin-top:10px}
+/* Allergene & Zusatzstoffe: aufklappbar am Ende der Karte */
+.ab-allerg{margin-top:36px;border-radius:18px;background:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
+.ab-allerg summary{position:relative;display:flex;align-items:center;min-height:56px;padding:8px 52px 8px 18px;list-style:none;cursor:pointer;font-weight:800;font-size:16px}
+.ab-allerg summary::-webkit-details-marker{display:none}
+.ab-allerg summary::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border-right:2.5px solid var(--gold-hi);border-bottom:2.5px solid var(--gold-hi);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.ab-allerg[open] summary::after{transform:translateY(-25%) rotate(-135deg)}
+.ab-allerg-in{padding:0 18px 18px}
+.ab-allerg-in .ab-fine:first-child{margin-top:0}
+.ab-allerg-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin:14px 0 4px}
+.ab-allerg dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px;line-height:1.4}
+.ab-allerg dt{min-width:22px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.ab-allerg dd{margin:0;color:var(--muted-2)}
+@media (max-width:700px){
+  .ab-sec{margin-top:32px}
+  .ab-sec-ico{width:44px;height:44px;border-radius:14px}.ab-sec-ico svg{width:32px;height:32px}
+  .ab-sec-t{font-size:19px}
+  .ab-row.is-c{gap:10px;padding:12px 10px 12px 12px}
+  .ab-nr{width:32px;font-size:12px}
+  .ab-allerg-cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:701px){.ab-cats{flex-wrap:wrap}}
 /* ===== /Bereich: abholung ===== */
 /* ===== Bereich: preise ===== */
 /* Speisekarte öffnen: dunkles Band unter den Karten */
@@ -1964,7 +2023,7 @@ textarea.ab-input{min-height:88px;resize:vertical}
       <span class="sk-icos" aria-hidden="true"><i data-ab-ico="sandwich"></i><i data-ab-ico="duerum"></i><i data-ab-ico="box"></i><i data-ab-ico="teller"></i></span>
       <div class="sk-t">
         <strong>Die ganze Speisekarte</strong>
-        <span>Sandwich, Dürüm und Box in 7 Sorten, Spezi Teller, Sparmenüs, Snacks und Getränke – mit allen Preisen. Und mit einem Tipp bestellt.</span>
+        <span>Döner, Dürüm und Box, Menüs, Teller, Salate, Pizza, Pide, Burger, Snacks und Getränke – mit allen Preisen und Allergenen. Und mit einem Tipp bestellt.</span>
       </div>
       <a class="btn btn-gold" href="#karte" data-sk-open>Speisekarte öffnen<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
@@ -2916,14 +2975,20 @@ textarea.ab-input{min-height:88px;resize:vertical}
           <p class="ab-lead">Tipp auf <b>+</b>, such dir die Soße aus – fertig. Bezahlt wird beim Abholen.</p>
           <div class="ab-cats" role="group" aria-label="Springen zu">
             <button type="button" data-ab-jump="ab-c-doener">Döner</button>
-            <button type="button" data-ab-jump="ab-c-teller">Spezi Teller</button>
-            <button type="button" data-ab-jump="ab-c-menues">Sparmenüs</button>
+            <button type="button" data-ab-jump="ab-c-menues">Menüs</button>
+            <button type="button" data-ab-jump="ab-c-teller">Teller</button>
+            <button type="button" data-ab-jump="ab-c-salate">Salate</button>
+            <button type="button" data-ab-jump="ab-c-pizza">Pizza</button>
+            <button type="button" data-ab-jump="ab-c-ofen">Pide &amp; Co.</button>
+            <button type="button" data-ab-jump="ab-c-burger">Burger</button>
+            <button type="button" data-ab-jump="ab-c-keno">Spezialitäten</button>
             <button type="button" data-ab-jump="ab-c-snacks">Snacks</button>
             <button type="button" data-ab-jump="ab-c-drinks">Getränke</button>
           </div>
+
           <section class="ab-sec" id="ab-c-doener" aria-labelledby="ab-c-doener-h">
             <div class="ab-sec-h">
-              <h4 class="ab-cat" id="ab-c-doener-h">Döner</h4>
+              <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="spiess" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-doener-h">Döner &amp; Co.</h4><p class="ab-sec-i">Vom Spieß – mit frischem Salat und Soße</p></div></header>
               <div class="ab-meat" role="group" aria-label="Preise zeigen für">
                 <button type="button" data-meat="kalb" aria-pressed="true">Kalb</button>
                 <button type="button" data-meat="chicken" aria-pressed="false">Chicken</button>
@@ -2931,25 +2996,77 @@ textarea.ab-input{min-height:88px;resize:vertical}
             </div>
             <div class="ab-forms" role="group" aria-label="Wie hättest du ihn gern?"></div>
             <ul class="ab-list ab-sorten"></ul>
-            <p class="ab-fine">Immer mit Tomaten, Gurken, Eisbergsalat und Rotkohl. Soße nach Wahl: Kräuter, Knoblauch oder Scharf.</p>
+            <p class="ab-fine">Immer mit Tomaten, Gurken, Eisbergsalat und Rotkohl. Soße nach Wahl: Kräuter, Knoblauch oder Scharf. Zum Moabit Veggie (Fladenbrot und Box) gibt’s auf Wunsch Halloumi oder Falafel für je 1,00 €.</p>
+            <p class="ab-fine"><b>Extras:</b> <span data-ab-extras></span></p>
+            <p class="ab-fine ab-al-note" data-ab-fleisch-hinweis></p>
           </section>
+
+          <section class="ab-sec" id="ab-c-menues" aria-labelledby="ab-c-menues-h">
+            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="menu" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-menues-h">Menüs</h4><p class="ab-sec-i"><span data-ab-menue-info></span></p></div></header>
+            <ul class="ab-list ab-menues"></ul>
+            <ul class="ab-list ab-clist" data-gruppe="kids"></ul>
+            <p class="ab-fine ab-al-note" data-ab-menue-hinweis></p>
+          </section>
+
           <section class="ab-sec" id="ab-c-teller" aria-labelledby="ab-c-teller-h">
-            <h4 class="ab-cat" id="ab-c-teller-h">Spezi Teller</h4>
+            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="teller" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-teller-h">Dönerteller</h4><p class="ab-sec-i">Teller mit Pommes, Reis oder Brot – jeweils mit Salat und Soße</p></div></header>
+            <ul class="ab-list ab-clist" data-gruppe="doenerteller"></ul>
             <div class="ab-feature"></div>
           </section>
-          <section class="ab-sec" id="ab-c-menues" aria-labelledby="ab-c-menues-h">
-            <h4 class="ab-cat" id="ab-c-menues-h">Sparmenüs <small data-ab-menue-info></small></h4>
-            <ul class="ab-list ab-menues"></ul>
+
+          <section class="ab-sec" id="ab-c-salate" aria-labelledby="ab-c-salate-h">
+            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="salat" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-salate-h">Salate</h4><p class="ab-sec-i">Zwiebeln auf Wunsch</p></div></header>
+            <ul class="ab-list ab-clist" data-gruppe="salate"></ul>
           </section>
+
+          <section class="ab-sec" id="ab-c-pizza" aria-labelledby="ab-c-pizza-h">
+            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="pizza" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-pizza-h">Pizza</h4><p class="ab-sec-i">Aus dem Ofen · Ø 30 cm</p></div></header>
+            <ul class="ab-list ab-clist" data-gruppe="pizza"></ul>
+            <p class="ab-fine" data-ab-gex="pizza"><b>Extras auf der Pizza:</b> <span></span> – im Fenster unter „Extrawünsche“.</p>
+          </section>
+
+          <section class="ab-sec" id="ab-c-ofen" aria-labelledby="ab-c-ofen-h">
+            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="pide" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-ofen-h">Pide, Calzone &amp; Lahmacun</h4><p class="ab-sec-i">Frisch aus dem Ofen</p></div></header>
+            <div class="ab-sub-sec"><h5 class="ab-sub">Pide</h5><ul class="ab-list ab-clist" data-gruppe="pide"></ul></div>
+            <div class="ab-sub-sec"><h5 class="ab-sub">Calzone</h5><ul class="ab-list ab-clist" data-gruppe="calzone"></ul></div>
+            <div class="ab-sub-sec"><h5 class="ab-sub">Lahmacun</h5><ul class="ab-list ab-clist" data-gruppe="lahmacun"></ul></div>
+          </section>
+
+          <section class="ab-sec" id="ab-c-burger" aria-labelledby="ab-c-burger-h">
+            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="burger" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-burger-h">Burger &amp; Wraps</h4></div></header>
+            <ul class="ab-list ab-clist" data-gruppe="burger"></ul>
+          </section>
+
+          <section class="ab-sec" id="ab-c-keno" aria-labelledby="ab-c-keno-h">
+            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="pfanne" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-keno-h">Keno’s Spezialitäten</h4><p class="ab-sec-i">Überbacken und herzhaft</p></div></header>
+            <ul class="ab-list ab-clist" data-gruppe="keno"></ul>
+          </section>
+
           <section class="ab-sec" id="ab-c-snacks" aria-labelledby="ab-c-snacks-h">
-            <h4 class="ab-cat" id="ab-c-snacks-h">Snacks &amp; Beilagen</h4>
-            <ul class="ab-list" data-kind="snack"></ul>
+            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="pommes" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-snacks-h">Snacks &amp; Fingerfood</h4></div></header>
+            <div class="ab-sub-sec"><h5 class="ab-sub">Portionen</h5><ul class="ab-list ab-clist" data-gruppe="snacks"></ul></div>
+            <div class="ab-sub-sec"><h5 class="ab-sub">Fingerfood <small>ein Dip pro Portion inklusive</small></h5><ul class="ab-list ab-clist" data-gruppe="fingerfood"></ul>
+              <p class="ab-fine"><b>Dips zur Wahl:</b> <span data-ab-dips></span></p></div>
           </section>
+
           <section class="ab-sec" id="ab-c-drinks" aria-labelledby="ab-c-drinks-h">
-            <h4 class="ab-cat" id="ab-c-drinks-h">Getränke <small>inkl. Pfand</small></h4>
+            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="dose" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-drinks-h">Getränke</h4><p class="ab-sec-i">Alkoholfrei · inkl. Pfand</p></div></header>
             <ul class="ab-list ab-drinks" data-kind="drink"></ul>
           </section>
-          <p class="ab-fine ab-end">Bei Allergien oder Unverträglichkeiten frag bitte im Laden nach unserer Allergen-Tabelle. Preise in Euro<span data-ab-stand></span>.</p>
+
+          <details class="ab-allerg">
+            <summary>Allergene &amp; Zusatzstoffe</summary>
+            <div class="ab-allerg-in">
+              <p class="ab-fine">Die Kennzeichen stehen bei jedem Gericht. * Laut Marken- oder Gebinderezeptur, Abgleich mit der vor Ort verwendeten Ware offen.</p>
+              <div class="ab-allerg-cols">
+                <dl><dt>A1</dt><dd>Weizen (einschließlich Dinkel und Khorasan-Weizen)</dd><dt>C</dt><dd>Eier</dd><dt>D</dt><dd>Fisch</dd><dt>F</dt><dd>Soja</dd><dt>G</dt><dd>Milch (einschließlich Laktose)</dd><dt>I</dt><dd>Sellerie</dd><dt>J</dt><dd>Senf</dd></dl>
+                <dl><dt>1</dt><dd>mit Farbstoff</dd><dt>2</dt><dd>mit Süßungsmitteln</dd><dt>3</dt><dd>koffeinhaltig</dd><dt>4</dt><dd>mit Antioxidationsmittel</dd><dt>5</dt><dd>mit Konservierungsstoff</dd><dt>6</dt><dd>mit Geschmacksverstärker</dd><dt>7</dt><dd>mit Phosphat</dd><dt>10</dt><dd>enthält eine Phenylalaninquelle</dd><dt>15</dt><dd>mit Säureregulator</dd></dl>
+              </div>
+              <p class="ab-fine">Je nach Spieß zusätzlich: Kalb *F,G,J,6,7,15 · Chicken *F,G,I,6,7. Extra Soße auf der Pizza: *A1,C,J,4,5.</p>
+              <p class="ab-fine">Bei einer Allergie bitte vor der Bestellung nach den Zutaten der gewählten Soße, Beilage und Fleischsorte fragen.</p>
+            </div>
+          </details>
+          <p class="ab-fine ab-end">Preise in Euro<span data-ab-stand></span>. Wir bitten um Geduld – Qualität braucht ihre Zeit.</p>
           <p class="ab-alt" data-ab-delivery hidden>Lieber liefern lassen? <a href="#" target="_blank" rel="noopener"></a></p>
         </section>
 
@@ -3041,6 +3158,7 @@ textarea.ab-input{min-height:88px;resize:vertical}
         <fieldset class="ab-fs" data-f="fleisch" hidden><legend>Fleisch</legend><div class="ab-opts ab-seg"></div></fieldset>
         <fieldset class="ab-fs" data-f="beilage" hidden><legend></legend><div class="ab-opts ab-seg"></div></fieldset>
         <fieldset class="ab-fs" data-f="dazu" hidden><legend>Dazu? <small>optional</small></legend><div class="ab-opts ab-seg"></div></fieldset>
+        <div class="ab-wahl" data-f="wahl" hidden></div>
         <fieldset class="ab-fs" data-f="sauce" hidden><legend>Soße <small>gern auch mehrere</small></legend><div class="ab-opts ab-seg"></div></fieldset>
         <label class="ab-fs ab-field" data-f="drink" hidden><span class="ab-legend">Getränk</span><select class="ab-input ab-select" name="ab-drink"></select></label>
         <details class="ab-wish" data-f="wish" hidden>
@@ -3108,57 +3226,178 @@ const CONFIG = {
   // Speisekarte mit Preisen – so wie auf den Tafeln im Laden. Die Preisliste, die Karten oben und die
   // Abhol-Bestellung rechnen alle mit diesen Zahlen. Zwei Zahlen = [Kalb, Chicken], eine Zahl = ein Preis (in Euro).
   karte: {
-    stand: 'Oktober 2026',
-    // Sandwich (im Bärliner Fladenbrot), Dürüm (Wrap nach Bärliner Art) und Box
+    stand: 'Dezember 2026',
+    // Döner & Co. – Sandwich im Bärliner Fladenbrot (D), Dürüm (DU) und Döner-Box (BX). Zwei Zahlen = [Kalb, Chicken].
     sorten: [
-      { id: 'original', name: 'Das Original', info: 'mit allem', sandwich: [8.50, 8.00], duerum: [9.50, 9.00], box: [8.50, 8.00] },
-      { id: 'wedding', name: 'Wedding', info: 'mit mehr Fleisch', sandwich: [9.50, 9.00], duerum: [10.50, 10.00], box: [9.50, 9.00] },
-      { id: 'kreuzberg', name: 'Kreuzberg', info: 'mit Weichkäse', sandwich: [9.00, 8.50], duerum: [10.00, 9.50], box: [9.00, 8.50] },
-      { id: 'schoeneberg', name: 'Schöneberg', info: 'mit Grillgemüse', sandwich: [9.00, 8.50], duerum: [9.50, 9.00], box: [9.00, 8.50] },
-      { id: 'neukoelln', name: 'Neukölln', info: 'mit Pommes oder Süßkartoffel', boxInfo: 'mit Pommes, Süßkartoffel oder Reis',
-        beilage: { sandwich: ['pommes', 'suesskartoffel'], duerum: ['pommes', 'suesskartoffel'], box: ['pommes', 'suesskartoffel', 'reis'] },
+      { id: 'original', nr: { sandwich: 'D1', duerum: 'DU1', box: 'BX1' }, name: 'Das Original', info: 'mit allem', al: '*A1,C,F,G,J,4,5,6,7',
+        sandwich: [8.50, 8.00], duerum: [9.50, 9.00], box: [8.50, 8.00] },
+      { id: 'wedding', nr: { sandwich: 'D2', duerum: 'DU2', box: 'BX2' }, name: 'Wedding', info: 'mit mehr Fleisch', al: '*A1,C,F,G,J,4,5,6,7',
         sandwich: [9.50, 9.00], duerum: [10.50, 10.00], box: [9.50, 9.00] },
-      { id: 'tempelhof', name: 'Tempelhof', info: 'mit gemischtem Fleisch', sandwich: 10.00, duerum: 11.00, box: 10.00 },
-      { id: 'moabit', name: 'Moabit', info: 'veggie', veggie: true, sandwich: 7.50, duerum: 8.00, box: 7.50 }
+      { id: 'kreuzberg', nr: { sandwich: 'D3', duerum: 'DU3', box: 'BX3' }, name: 'Kreuzberg', info: 'mit Weichkäse', al: 'G *A1,C,F,J,4,5,6,7',
+        sandwich: [9.00, 8.50], duerum: [10.00, 9.50], box: [9.00, 8.50] },
+      { id: 'schoeneberg', nr: { sandwich: 'D4', duerum: 'DU4', box: 'BX4' }, name: 'Schöneberg', info: 'mit Grillgemüse', al: '*A1,C,F,G,J,4,5,6,7',
+        sandwich: [9.00, 8.50], duerum: [9.50, 9.00], box: [9.00, 8.50] },
+      { id: 'neukoelln', nr: { sandwich: 'D5', duerum: 'DU5', box: 'BX5' }, name: 'Neukölln', info: 'mit Pommes oder Süßkartoffeln', boxInfo: 'mit Pommes, Süßkartoffeln oder Reis',
+        al: '*A1,C,F,G,J,4,5,6,7', beilage: { sandwich: ['pommes', 'suesskartoffel'], duerum: ['pommes', 'suesskartoffel'], box: ['pommes', 'suesskartoffel', 'reis'] },
+        sandwich: [9.50, 9.00], duerum: [10.50, 10.00], box: [9.50, 9.00] },
+      { id: 'tempelhof', nr: { sandwich: 'D6', duerum: 'DU6', box: 'BX6' }, name: 'Tempelhof', info: 'mit gemischtem Fleisch', al: '*A1,C,F,G,I,J,4,5,6,7,15',
+        sandwich: 10.00, duerum: 11.00, box: 10.00 },
+      { id: 'moabit', nr: { sandwich: 'D7', duerum: 'DU7', box: 'BX7' }, name: 'Moabit Veggie', namen: { duerum: 'Dürüm Veggie' }, info: 'ohne Fleisch', veggie: true,
+        dazuBei: ['sandwich', 'box'], al: '*A1,C,J,4,5', sandwich: 7.50, duerum: 8.00, box: 7.50 },
+      { id: 'chilicheese', nr: { sandwich: 'D8' }, name: 'Chili Cheese Döner', info: 'Jalapeños, Weichkäse und Chili-Cheese-Soße', ohneSosse: true, al: 'G *A1',
+        sandwich: 9.50 }
     ],
-    veggieDazu: [{ id: 'halloumi', name: 'Halloumi', preis: 1.00 }, { id: 'falafel', name: 'Falafel', preis: 1.00 }],   // zu Moabit, je zzgl.
-    extras: [   // zu Sandwich und Dürüm
+    fleischHinweis: 'Je nach Spieß zusätzlich: Kalb *F,G,J,6,7,15 · Chicken *F,G,I,6,7',
+    veggieDazu: [{ id: 'halloumi', name: 'Halloumi', preis: 1.00 }, { id: 'falafel', name: 'Falafel', preis: 1.00 }],   // zu Moabit Veggie (Sandwich und Box), je zzgl.
+    extras: [   // E1–E4, zu Sandwich, Dürüm und Box
       { id: 'fleisch', name: 'Extra Fleisch', preis: 1.80 },
       { id: 'chilicheese', name: 'Chili Cheese', preis: 1.50 },
       { id: 'kaese', name: 'Extra Käse', preis: 1.00 },
-      { id: 'sosse', name: 'Extra Soße', preis: 0.50 }
+      { id: 'sosse', name: 'Soßenbecher zum Mitnehmen', preis: 1.50 }
     ],
-    teller: { name: 'Bärliner Spezi Teller', info: 'inkl. Brot & 1 Getränk nach Wahl', preis: [15.50, 14.50],
-      beilage: ['pommes', 'suesskartoffel', 'reis'], getraenk: '0,33 l' },
-    // Sparmenüs: immer mit Getränk (0,33 l) und Pommes oder Süßkartoffel
-    menue: { info: 'mit Getränk 0,33 l und Pommes oder Süßkartoffel', beilage: ['pommes', 'suesskartoffel'], getraenk: '0,33 l' },
+    teller: { nr: 'DT5', name: 'Bärliner Spezi Teller', info: 'dazu Brot, ein Getränk (0,33 l) und Ketchup/Mayonnaise', al: '*A1,C,F,G,J,4,5,6,7',
+      preis: [15.50, 14.50], beilage: ['pommes', 'suesskartoffel', 'reis'], getraenk: '0,33 l' },
+    // Menüs: mit Pommes oder Süßkartoffeln und einem Getränk (0,33 l)
+    menue: { info: 'mit Pommes oder Süßkartoffeln und einem Getränk (0,33 l)', beilage: ['pommes', 'suesskartoffel'], getraenk: '0,33 l',
+      hinweis: 'Bei Menüs gelten die Kennzeichen der gewählten Speise, Beilage und des Getränks.' },
     menues: [
-      { id: 'original', name: 'Das Original', als: ['sandwich', 'box'], preis: [13.50, 12.50] },
-      { id: 'duerum', name: 'Dürüm', als: ['duerum'], preis: [14.50, 13.50] },
-      { id: 'currywurst', name: 'Currywurst', preis: 9.50 }
+      { id: 'doener', nr: 'M1', name: 'Döner-Menü', info: 'Döner im Fladenbrot', als: ['sandwich'], preis: [13.50, 12.50] },
+      { id: 'duerum', nr: 'M2', name: 'Dürüm-Menü', info: 'Dürüm', als: ['duerum'], preis: [14.50, 13.50] },
+      { id: 'box', nr: 'M3', name: 'Box-Menü', info: 'Döner-Box', als: ['box'], preis: [13.50, 12.50] },
+      { id: 'currywurst', nr: 'M4', name: 'Currywurst-Menü', info: 'mit Pommes und einem Getränk (0,33 l)', beilage: ['pommes'], al: '*A1,G,I,4,5,6', preis: 9.50 }
     ],
-    snacks: [
-      { id: 'currywurst', name: 'Currywurst mit Pommes', preis: 7.50 },
-      { id: 'nuggets4', name: 'Nuggets (4 Stück) mit Pommes', preis: 5.50 },
-      { id: 'nuggets6', name: 'Nuggets (6 Stück)', preis: 4.50 },
-      { id: 'pommes', name: 'Pommes Supercrunch', preis: 4.50 },
-      { id: 'suesskartoffel', name: 'Süßkartoffel Supercrunch', preis: 5.00 }
+    // Alles Weitere: jede Gruppe steht in der Speisekarte dort, wo im HTML data-gruppe="…" steht.
+    // vor: steht im Warenkorb vor dem Namen (z. B. „Pide“ + „Weichkäse“) · fleisch/sosse/salat: Auswahl wie beim Döner · wahl: Auswahl im kleinen Fenster · extras: aufpreispflichtige Extras
+    dips: ['Knoblauchsoße', 'Sweet-Chili', 'BBQ', 'Curry', 'Käse-Dip', 'Sour Cream'],
+    gruppen: [
+      { id: 'kids', icon: 'kids', artikel: [
+        { id: 'kids-box', nr: 'KB1', name: 'Kids-Box', info: 'Pommes, ein Getränk (0,2 l) und ein Überraschungsspielzeug', al: 'Chicken Nuggets *A1,F,6 · Dönerfleisch *F,G,6,7', preis: 7.50,
+          wahl: [{ key: 'inhalt', label: 'Was soll rein?', optionen: ['4 Chicken Nuggets', 'Dönerfleisch'], fehlt: 'Bitte wähl Chicken Nuggets oder Dönerfleisch.' }, { key: 'getraenk', label: 'Getränk (0,2 l)', kurz: 'Getränk', optionen: ['Capri-Sun', 'Fruchtsaft'], fehlt: 'Bitte wähl Capri-Sun oder Fruchtsaft.' }] }
+      ] },
+      { id: 'doenerteller', icon: 'teller', info: 'mit Salat und Soße', artikel: [
+        { id: 'teller-pommes', nr: 'DT1', name: 'Teller mit Pommes', al: '*A1,C,F,G,J,4,5,6,7', preis: 12.50, fleisch: true, sosse: true, salat: true },
+        { id: 'teller-reis', nr: 'DT2', name: 'Teller mit Reis', al: '*A1,C,F,G,J,4,5,6,7', preis: 12.50, fleisch: true, sosse: true, salat: true },
+        { id: 'teller-brot', nr: 'DT3', name: 'Teller mit Brot', al: '*A1,C,F,G,J,4,5,6,7', preis: 12.50, fleisch: true, sosse: true, salat: true },
+        { id: 'teller-deluxe', nr: 'DT4', name: 'Dönerteller Deluxe', info: 'Reis, Salat, Jalapeños, Brot, Soße und Weichkäse', al: 'G *A1,C,F,J,4,5,6,7', preis: 18.00, fleisch: true, sosse: true, salat: true }
+      ] },
+      { id: 'salate', icon: 'salat', wahl: [{ key: 'zwiebeln', label: 'Zwiebeln?', optionen: ['ohne Zwiebeln', 'mit Zwiebeln'], standard: 'ohne Zwiebeln' }], artikel: [
+        { id: 'salat-gemischt', nr: 'S1', name: 'Gemischter Salat', preis: 6.50 },
+        { id: 'salat-griechisch', nr: 'S2', name: 'Griechischer Salat', preis: 7.50 },
+        { id: 'salat-mozzarella', nr: 'S3', name: 'Mozzarella-Tomaten-Salat', al: 'G', preis: 7.50 },
+        { id: 'salat-avocado', nr: 'S4', name: 'Avocado-Salat', preis: 8.50 },
+        { id: 'salat-italienisch', nr: 'S5', name: 'Italienischer Salat', info: 'mit Putenschinken und Ei', al: 'C', preis: 9.00 },
+        { id: 'salat-thunfisch', nr: 'S6', name: 'Thunfischsalat', al: 'D', preis: 8.50 },
+        { id: 'salat-doener', nr: 'S7', name: 'Dönersalat', al: '*F,G,6,7', preis: 10.00 },
+        { id: 'salat-keno', nr: 'S8', name: 'Keno-Salat', info: 'Dönerfleisch, Halloumi, Jalapeños und Zwiebeln', al: 'G *F,6,7', preis: 10.00, wahl: [] }
+      ] },
+      { id: 'pizza', icon: 'pizza', vor: 'Pizza', extrasHinweis: 'Welche Extra-Zutat oder Wurst? Schreib’s im nächsten Schritt in die Anmerkung.', extras: [
+          { id: 'sosse', name: 'Extra Soße', preis: 1.00 },
+          { id: 'zutat', name: 'Extra Zutat', preis: 1.00 },
+          { id: 'wurst', name: 'Extra Salami oder Sucuk', preis: 1.50 },
+          { id: 'doener', name: 'Extra Dönerfleisch', preis: 2.50 }
+        ], artikel: [
+        { id: 'pizza-brot', nr: 'P1', name: 'Pizzabrot', al: 'A1', preis: 5.00 },
+        { id: 'pizza-margherita', nr: 'P2', name: 'Margherita', info: 'Tomatensoße und Käse', al: 'A1,G', preis: 7.00 },
+        { id: 'pizza-funghi', nr: 'P3', name: 'Funghi', info: 'Champignons', al: 'A1,G', preis: 7.50 },
+        { id: 'pizza-peperoni', nr: 'P4', name: 'Peperoni', al: 'A1,G', preis: 7.50 },
+        { id: 'pizza-salami', nr: 'P5', name: 'Salami', info: 'Rindersalami', al: 'A1,G', preis: 8.50 },
+        { id: 'pizza-schinken', nr: 'P6', name: 'Schinken', info: 'Putenschinken', al: 'A1,G', preis: 8.50 },
+        { id: 'pizza-vier-kaese', nr: 'P7', name: 'Vier Käse', al: 'A1,G', preis: 9.00 },
+        { id: 'pizza-gruen', nr: 'P8', name: 'Grün', info: 'Spinat und Brokkoli', al: 'A1,G', preis: 9.00 },
+        { id: 'pizza-hawaii', nr: 'P9', name: 'Hawaii', al: 'A1,G', preis: 9.00 },
+        { id: 'pizza-schinken-salami', nr: 'P10', name: 'Schinken-Salami', info: 'Putenschinken und Rindersalami', al: 'A1,G', preis: 9.50 },
+        { id: 'pizza-schinken-salami-pilze', nr: 'P11', name: 'Schinken-Salami-Pilze', info: 'Putenschinken, Rindersalami und Champignons', al: 'A1,G', preis: 9.50 },
+        { id: 'pizza-diavolo', nr: 'P12', name: 'Diavolo', info: 'Rindersalami, Jalapeños und Zwiebeln, scharf', al: 'A1,G', preis: 9.50 },
+        { id: 'pizza-vegetarisch', nr: 'P13', name: 'Vegetarisch', info: 'Spinat, Champignons, Paprika und Peperoni', al: 'A1,G', preis: 9.50 },
+        { id: 'pizza-sucuk', nr: 'P14', name: 'Sucuk', al: 'A1,G', preis: 9.50 },
+        { id: 'pizza-gemischt', nr: 'P15', name: 'Gemischt', info: 'Putenschinken, Rindersalami, Champignons und Paprika', al: 'A1,G', preis: 10.00 },
+        { id: 'pizza-vier-jahreszeiten', nr: 'P16', name: 'Vier Jahreszeiten', info: 'Rindersalami, Champignons, Thunfisch und Paprika', al: 'A1,D,G', preis: 10.00 },
+        { id: 'pizza-sucuk-scharf', nr: 'P17', name: 'Sucuk Scharf', info: 'Sucuk, Zwiebeln und Jalapeños', al: 'A1,G', preis: 11.00 },
+        { id: 'pizza-doener', nr: 'P18', name: 'Döner Pizza', info: 'Dönerfleisch', al: 'A1,G *F,6,7', preis: 11.00 },
+        { id: 'pizza-tonno', nr: 'P19', name: 'Tonno', info: 'Thunfisch und Zwiebeln', al: 'A1,D,G', preis: 12.00 },
+        { id: 'pizza-chicken-broccoli', nr: 'P20', name: 'Chicken Broccoli', info: 'Hähnchenstreifen, Brokkoli und Hollandaise', al: 'A1,G', preis: 12.00 },
+        { id: 'pizza-meeresfruechte', nr: 'P21', name: 'Meeresfrüchte', info: 'mit frischem Knoblauch', al: 'A1,G', preis: 12.00 },
+        { id: 'pizza-chicken-deluxe', nr: 'P22', name: 'Chicken Deluxe', info: 'Brokkoli, Hähnchenstreifen, Paprika, Zwiebeln und Hollandaise', al: 'A1,G', preis: 12.50 },
+        { id: 'pizza-echte-berliner', nr: 'P23', name: 'Echte Berliner', info: 'Dönerfleisch, Jalapeños und Zwiebeln', al: 'A1,G *F,6,7', preis: 12.50 },
+        { id: 'pizza-keno', nr: 'P24', name: 'Keno’s Pizza', info: 'Dönerfleisch, Sucuk, Rindersalami, Jalapeños und Zwiebeln', al: 'A1,G *F,6,7', preis: 13.00 }
+      ] },
+      { id: 'pide', icon: 'pide', vor: 'Pide', artikel: [
+        { id: 'pide-weichkaese', nr: 'Pi1', name: 'Weichkäse', al: 'A1,G', preis: 8.50 },
+        { id: 'pide-edamer', nr: 'Pi2', name: 'Edamer', al: 'A1,G', preis: 8.50 },
+        { id: 'pide-hackfleisch', nr: 'Pi3', name: 'Hackfleisch', al: 'A1', preis: 9.00 },
+        { id: 'pide-hackfleisch-kaese', nr: 'Pi4', name: 'Hackfleisch-Käse', al: 'A1,G', preis: 10.00 },
+        { id: 'pide-sucuk-ei', nr: 'Pi5', name: 'Sucuk-Ei', al: 'A1,C', preis: 11.00 },
+        { id: 'pide-spinat-kaese-ei', nr: 'Pi6', name: 'Spinat-Käse-Ei', al: 'A1,C,G', preis: 12.00 },
+        { id: 'pide-doener', nr: 'Pi7', name: 'Döner', info: 'Dönerfleisch', al: 'A1 *F,G,6,7', preis: 11.00 },
+        { id: 'pide-keno', nr: 'Pi8', name: 'Keno’s', titel: 'Keno’s Pide', info: 'Dönerfleisch, Weichkäse, frische Tomaten, Champignons, Peperoni und Zwiebeln', al: 'A1,G *F,6,7', preis: 13.50 }
+      ] },
+      { id: 'calzone', icon: 'pide', vor: 'Calzone', artikel: [
+        { id: 'calzone-kaese', nr: 'C1', name: 'Käse-Edamer', al: 'A1,G', preis: 6.00 },
+        { id: 'calzone-funghi', nr: 'C2', name: 'Funghi', info: 'Champignons', al: 'A1', preis: 7.00 },
+        { id: 'calzone-schinken-salami', nr: 'C3', name: 'Schinken-Salami', info: 'Putenschinken und Rindersalami', al: 'A1', preis: 7.50 },
+        { id: 'calzone-doener', nr: 'C4', name: 'Döner', info: 'Dönerfleisch', al: 'A1 *F,G,6,7', preis: 8.50 },
+        { id: 'calzone-gemischt', nr: 'C5', name: 'Gemischt', info: 'Dönerfleisch, Rindersalami, Paprika und Zwiebeln', al: 'A1 *F,G,6,7', preis: 11.00 }
+      ] },
+      { id: 'lahmacun', icon: 'pide', artikel: [
+        { id: 'lahmacun', nr: 'L1', name: 'Lahmacun', info: 'Türkische Pizza', preis: 5.00 },
+        { id: 'lahmacun-salat', nr: 'L2', name: 'Lahmacun mit Salat und Soße', al: '*A1,C,J,4,5', preis: 8.00, sosse: true, salat: true },
+        { id: 'lahmacun-doener', nr: 'L3', name: 'Lahmacun mit Dönerfleisch', info: 'mit Salat und Soße', al: '*A1,C,F,G,J,4,5,6,7', preis: 9.50, sosse: true, salat: true }
+      ] },
+      { id: 'burger', icon: 'burger', artikel: [
+        { id: 'burger-doener-kalb', nr: 'B1', name: 'Dönerburger Kalb', al: '*F,G,J,6,7,15', preis: 7.00 },
+        { id: 'burger-doener-chicken', nr: 'B2', name: 'Dönerburger Chicken', al: '*F,G,I,6,7', preis: 7.00 },
+        { id: 'burger-chicken', nr: 'B3', name: 'Chickenburger', preis: 7.00 },
+        { id: 'wrap-chicken', nr: 'B4', name: 'Chicken Wrap', preis: 8.50 },
+        { id: 'burger-hamburger', nr: 'B5', name: 'Hamburger', preis: 6.50 },
+        { id: 'burger-cheese', nr: 'B6', name: 'Cheeseburger', al: 'G', preis: 7.00 },
+        { id: 'burger-chili-cheese', nr: 'B7', name: 'Chili-Cheeseburger', preis: 8.00 },
+        { id: 'burger-nugget', nr: 'B8', name: 'Chicken-Nugget-Burger', al: '*A1,F,6', preis: 7.00 }
+      ] },
+      { id: 'keno', icon: 'pfanne', artikel: [
+        { id: 'keno-rahm-kebab', nr: 'K1', name: 'Keno Rahm-Kebab', info: 'Dönerfleisch, Zwiebeln, Champignons, Rahmsoße, mit Käse überbacken, dazu Brot', al: 'G *F,6,7', preis: 12.00 },
+        { id: 'keno-back-kebab', nr: 'K2', name: 'Back Kebab', info: 'Teig mit Dönerfleisch und Käse, im Ofen gebacken, danach mit Salat und Dönersoße gefüllt', al: 'G *F,6,7', preis: 10.00 },
+        { id: 'keno-rahm-back-kebab', nr: 'K3', name: 'Rahm-Back-Kebab', info: 'Dönerfleisch, Champignons und Rahmsoße, mit Käse überbacken', al: 'G *F,6,7', preis: 12.00 },
+        { id: 'keno-gemuese', nr: 'K4', name: 'Gemüse überbacken', info: 'Dönerfleisch, Gemüse, Sahnesoße und Käse, dazu Brot', al: 'G *F,6,7', preis: 12.00 },
+        { id: 'keno-scharf', nr: 'K5', name: 'Scharf überbacken', info: 'Dönerfleisch, Zwiebeln, frische Tomaten, scharfe Tomatensoße und Käse, dazu Brot', al: 'G *F,6,7', preis: 12.50 },
+        { id: 'keno-chili-cheese-fries', nr: 'K6', name: 'Chili Cheese Fries', info: 'Pommes, Käse, Hollandaise und Jalapeños', al: 'G', preis: 8.80 },
+        { id: 'keno-bratkartoffeln', nr: 'K7', name: 'Überbackene Bratkartoffeln', info: 'Bratkartoffeln, Hollandaise, Käse und Jalapeños', al: 'G', preis: 10.00 },
+        { id: 'keno-doener-kaese-teller', nr: 'K8', name: 'Keno’s Döner-Käse-Teller', info: 'Pommes oder Bratkartoffeln, Dönerfleisch, Käse, Hollandaise und Jalapeños, dazu Brot', al: 'G *F,6,7', preis: 12.50,
+          wahl: [{ key: 'beilage', label: 'Pommes oder Bratkartoffeln?', kurz: 'mit', optionen: ['Pommes', 'Bratkartoffeln'], fehlt: 'Bitte wähl Pommes oder Bratkartoffeln.' }] }
+      ] },
+      { id: 'snacks', icon: 'pommes', artikel: [
+        { id: 'currywurst', nr: 'SN1', name: 'Currywurst mit Pommes', al: '*A1,G,I,4,5,6', preis: 7.50 },
+        { id: 'nuggets4', nr: 'SN2', name: '4 Chicken Nuggets mit Pommes', al: '*A1,F,6', preis: 5.50 },
+        { id: 'nuggets6', nr: 'SN3', name: '6 Chicken Nuggets', al: '*A1,F,6', preis: 4.50 },
+        { id: 'pommes', nr: 'SN4', name: 'Pommes Supercrunch', al: '*A1', preis: 4.50 },
+        { id: 'suesskartoffel', nr: 'SN5', name: 'Süßkartoffel-Pommes Supercrunch', al: '*A1', preis: 5.00 }
+      ] },
+      { id: 'fingerfood', icon: 'fingerfood', wahl: [{ key: 'dip', label: 'Dein Dip (inklusive)', kurz: 'Dip', optionen: 'dips', fehlt: 'Bitte such dir noch einen Dip aus.' }], artikel: [
+        { id: 'mozzarella-sticks', nr: 'F1', name: 'Mozzarella Sticks', info: '6 Stück', al: 'G', preis: 5.90 },
+        { id: 'onion-rings', nr: 'F2', name: 'Onion Rings', info: '10 Stück', preis: 4.90 },
+        { id: 'chili-cheese-nuggets', nr: 'F3', name: 'Chili Cheese Nuggets', info: '6 Stück', al: 'G', preis: 5.90 },
+        { id: 'camembert-bites', nr: 'F4', name: 'Camembert Bites', info: '6 Stück', al: 'G', preis: 6.50 },
+        { id: 'potato-wedges', nr: 'F5', name: 'Potato Wedges', info: '1 Portion', preis: 4.90 },
+        { id: 'mini-fruehlingsrollen', nr: 'F6', name: 'Mini-Frühlingsrollen', info: '10 Stück', preis: 4.90 },
+        { id: 'kroketten', nr: 'F7', name: 'Kroketten', info: '10 Stück', preis: 4.90 },
+        { id: 'spezialteller', nr: 'KT63', name: 'Keno’s Spezialteller', info: 'Fingerfood-Platte mit 2 Mozzarella Sticks, 4 Onion Rings, 4 Chicken Nuggets, 2 Camembert Bites, 4 Mini-Frühlingsrollen, 4 Kroketten und Potato Wedges – dazu zwei verschiedene Dips nach Wahl', al: 'G *A1,F,6', preis: 17.50,
+          wahl: [{ key: 'dips', label: 'Deine zwei Dips', kurz: 'Dips', anzahl: 2, optionen: 'dips', fehlt: 'Bitte such dir zwei verschiedene Dips aus.' }] }
+      ] }
     ],
-    getraenke: [   // inkl. Pfand
-      { id: 'cola', name: 'Coca-Cola', menge: '0,33 l', preis: 2.50 },
-      { id: 'cola-zero', name: 'Coca-Cola Zero', menge: '0,33 l', preis: 2.50 },
-      { id: 'cola-light', name: 'Coca-Cola Light', menge: '0,33 l', preis: 2.50 },
-      { id: 'fanta', name: 'Fanta', menge: '0,33 l', preis: 2.50 },
-      { id: 'fanta-exotic', name: 'Fanta Exotic', menge: '0,33 l', preis: 2.50 },
-      { id: 'mezzo-mix', name: 'Mezzo Mix', menge: '0,33 l', preis: 2.50 },
-      { id: 'fuze-pfirsich', name: 'Fuze Tea Pfirsich', menge: '0,33 l', preis: 2.50 },
-      { id: 'fuze-zitrone', name: 'Fuze Tea Zitrone', menge: '0,33 l', preis: 2.50 },
-      { id: 'uludag', name: 'Uludağ', menge: '0,33 l', preis: 2.50 },
-      { id: 'spezi-energy', name: 'Spezi Energy', menge: '0,33 l', preis: 2.50 },
-      { id: 'vio', name: 'Vio Wasser', menge: '0,25 l', preis: 2.00 },
-      { id: 'red-bull', name: 'Red Bull', menge: '0,25 l', preis: 3.00 },
-      { id: 'ayran', name: 'Ayran', menge: '0,25 l', preis: 1.80 },
-      { id: 'capri-sonne', name: 'Capri-Sonne', menge: '0,20 l', preis: 1.20 }
+    getraenke: [   // G1–G13
+      { id: 'cola', nr: 'G1', name: 'Coca-Cola', menge: '0,33 l', al: '*1,3', preis: 2.50 },
+      { id: 'cola-zero', nr: 'G2', name: 'Coca-Cola Zero', menge: '0,33 l', info: 'Enthält eine Phenylalaninquelle.', al: '*1,2,3,10,15', preis: 2.50 },
+      { id: 'cola-light', nr: 'G3', name: 'Coca-Cola Light', menge: '0,33 l', info: 'Enthält eine Phenylalaninquelle.', al: '*1,2,3,10', preis: 2.50 },
+      { id: 'fanta', nr: 'G4', name: 'Fanta', menge: '0,33 l', al: '*1,4,15', preis: 2.50 },
+      { id: 'fanta-exotic', nr: 'G5', name: 'Fanta Exotic', menge: '0,33 l', info: 'Enthält eine Phenylalaninquelle.', al: '*2,10', preis: 2.50 },
+      { id: 'mezzo-mix', nr: 'G6', name: 'Mezzo Mix', menge: '0,33 l', al: '*1,3', preis: 2.50 },
+      { id: 'fuze-pfirsich', nr: 'G7', name: 'Fuze Tea Pfirsich', menge: '0,33 l', al: '*4,15', preis: 2.50 },
+      { id: 'fuze-zitrone', nr: 'G7', name: 'Fuze Tea Zitrone', menge: '0,33 l', al: '*4,15', preis: 2.50 },
+      { id: 'vio', nr: 'G8', name: 'ViO Wasser', menge: '0,25 l', preis: 2.00 },
+      { id: 'uludag', nr: 'G9', name: 'Uludağ', menge: '0,33 l', al: '*5', preis: 2.50 },
+      { id: 'red-bull', nr: 'G10', name: 'Red Bull', menge: '0,25 l', info: 'Erhöhter Koffeingehalt. Für Kinder und schwangere oder stillende Frauen nicht empfohlen (32 mg/100 ml).', al: '*1,3,15', preis: 3.00 },
+      { id: 'spezi-energy', nr: 'G11', name: 'Spezi Energy', menge: '0,33 l', info: 'Erhöhter Koffeingehalt. Für Kinder und schwangere oder stillende Frauen nicht empfohlen (30 mg/100 ml).', al: '*1,3,15', preis: 2.50 },
+      { id: 'ayran', nr: 'G12', name: 'Ayran', menge: '0,25 l', al: 'G', preis: 1.80 },
+      { id: 'capri-sonne', nr: 'G13', name: 'Capri-Sun', menge: '0,2 l', preis: 1.20 }
     ]
   },
   // Allergene je Gericht (Buchstaben siehe Allergen-Liste auf der Seite: A = Gluten, C = Eier, G = Milch, J = Senf, K = Sesam …).
@@ -4377,9 +4616,13 @@ function ebAb(key) {
   const SORTEN = named(K.sorten), DAZU = named(K.veggieDazu), EXTRAS = named(K.extras), MENUES = named(K.menues);
   const SNACKS = named(K.snacks), DRINKS = named(K.getraenke);
   const T = K.teller && K.teller.name ? K.teller : null, M = K.menue || {};
+  /* Alle weiteren Gruppen der Karte (Salate, Pizza, Pide …) – Auswahl „dips“ steht für die Dip-Liste */
+  const DIPS = Array.isArray(K.dips) ? K.dips : [];
+  const optionen = (o) => (o === 'dips' ? DIPS : Array.isArray(o) ? o : []);
+  const GRUPPEN = (Array.isArray(K.gruppen) ? K.gruppen : []).filter((g) => g && g.id).map((g) => Object.assign({}, g, { artikel: named(g.artikel) }));
   const FORM = { sandwich: 'Sandwich', duerum: 'Dürüm', box: 'Box' };
   const MEAT = { kalb: 'Kalb', chicken: 'Chicken' };
-  const SIDE = { pommes: 'Pommes', suesskartoffel: 'Süßkartoffel', reis: 'Reis' };
+  const SIDE = { pommes: 'Pommes', suesskartoffel: 'Süßkartoffeln', reis: 'Reis' };
   /* Inhalte und Soßen wie beim Wunsch-Döner (und auf der Tafel) */
   const ING = { tomate: 'Tomaten', gurke: 'Gurken', salat: 'Eisbergsalat', rotkohl: 'Rotkohl' };
   const ING_ORDER = ['tomate', 'gurke', 'salat', 'rotkohl'];
@@ -4390,12 +4633,19 @@ function ebAb(key) {
   const LEAD = Math.max(5, Math.round(+C.abholVorlauf) || 20);     // frühestens so viele Minuten nach der Bestellung
 
   const sorte = (id) => SORTEN.find((x) => x.id === id) || SORTEN[0] || {};
+  const sname = (it) => { const so = sorte(it.s), f = PROD[it.p].form; return (so.namen && so.namen[f]) || so.name; };   // „Dürüm Veggie“ statt „Moabit Veggie“
   const drinkOpts = (menge) => DRINKS.filter((d) => !menge || d.menge === menge);
   /* Alles, was man bestellen kann: p = Sandwich, Dürüm, Box, Teller, Sparmenü, Snack oder Getränk */
   const PROD = {};
   Object.keys(FORM).forEach((f) => { if (SORTEN.some((x) => x[f] != null)) PROD[f] = { kind: 'doener', form: f, name: FORM[f] }; });
   if (T) PROD.teller = { kind: 'teller', name: 'Spezi Teller' };
-  MENUES.forEach((m) => { PROD['menu:' + m.id] = { kind: 'menu', m, name: 'Sparmenü ' + m.name }; });
+  MENUES.forEach((m) => { PROD['menu:' + m.id] = { kind: 'menu', m, name: m.name }; });
+  GRUPPEN.forEach((g) => g.artikel.forEach((a) => {
+    const vor = g.vor && a.name.toLowerCase().indexOf(g.vor.toLowerCase()) < 0 ? g.vor + ' ' : '';   // „Pide“ + „Weichkäse“
+    PROD['g:' + a.id] = { kind: 'gen', a, g, name: a.titel || vor + a.name, preis: a.preis,
+      wahl: (a.wahl || g.wahl || []).map((w) => Object.assign({}, w, { optionen: optionen(w.optionen), anzahl: Math.max(1, Math.round(+w.anzahl) || 1) })).filter((w) => w.key && w.optionen.length),
+      ex: named(a.extras || g.extras) };
+  }));
   SNACKS.forEach((x) => { PROD['snack:' + x.id] = { kind: 'simple', name: x.name, preis: x.preis }; });
   DRINKS.forEach((x) => { PROD['drink:' + x.id] = { kind: 'simple', name: x.name + (x.menge ? ' ' + x.menge : ''), preis: x.preis }; });
 
@@ -4404,14 +4654,17 @@ function ebAb(key) {
     const P = PROD[it.p], f = {};
     if (P.kind === 'doener') {
       const so = sorte(it.s);
-      Object.assign(f, { sorte: true, meat: Array.isArray(so[P.form]), side: (so.beilage || {})[P.form] || null, dazu: !!so.veggie && DAZU.length > 0,
-        extras: (P.form === 'sandwich' || P.form === 'duerum') && EXTRAS.length > 0, ing: true, sauce: true, heat: true });
+      Object.assign(f, { sorte: true, meat: Array.isArray(so[P.form]), side: (so.beilage || {})[P.form] || null,
+        dazu: !!so.veggie && DAZU.length > 0 && (!so.dazuBei || so.dazuBei.includes(P.form)),
+        extras: EXTRAS.length > 0, ing: true, sauce: !so.ohneSosse, heat: true });
     } else if (P.kind === 'teller') {
       Object.assign(f, { meat: Array.isArray(T.preis), side: T.beilage || null, km: true, ing: true, sauce: true, heat: true, drink: drinkOpts(T.getraenk).length ? T.getraenk || '' : null });
     } else if (P.kind === 'menu') {
       const als = (P.m.als || []).filter((x) => FORM[x]);
-      Object.assign(f, { als: als.length > 1 ? als : null, meat: Array.isArray(P.m.preis), side: M.beilage || null, drink: drinkOpts(M.getraenk).length ? M.getraenk || '' : null });
+      Object.assign(f, { als: als.length > 1 ? als : null, meat: Array.isArray(P.m.preis), side: P.m.beilage || M.beilage || null, drink: drinkOpts(M.getraenk).length ? M.getraenk || '' : null });
       if (als.length) Object.assign(f, { ing: true, sauce: true, heat: true });
+    } else if (P.kind === 'gen') {
+      Object.assign(f, { meat: !!P.a.fleisch, sauce: !!P.a.sosse, ing: !!P.a.salat, wahl: P.wahl.length ? P.wahl : null, gex: P.ex.length ? P.ex : null });
     }
     if (f.side && !f.side.length) f.side = null;
     return f;
@@ -4439,6 +4692,14 @@ function ebAb(key) {
     if (f.heat) it.heat = Math.max(0, Math.min(3, Math.round(+o.heat) || 0));
     if (f.extras) it.ex = EXTRAS.filter((x) => arr(o.ex).includes(x.id)).map((x) => x.id);
     if (f.drink != null) it.drink = drinkOpts(f.drink).some((d) => d.id === o.drink) ? o.drink : '';
+    if (f.wahl) {
+      it.w = {};
+      f.wahl.forEach((w) => {
+        const v = (o.w || {})[w.key];
+        it.w[w.key] = w.anzahl > 1 ? w.optionen.filter((x) => arr(v).includes(x)).slice(0, w.anzahl) : w.optionen.includes(v) ? v : w.optionen.includes(w.standard) ? w.standard : '';
+      });
+    }
+    if (f.gex) it.ex = f.gex.filter((x) => arr(o.ex).includes(x.id)).map((x) => x.id);
     it.qty = Math.max(1, Math.min(20, Math.round(+o.qty) || 1));
     return it;
   };
@@ -4450,6 +4711,11 @@ function ebAb(key) {
   const unit = (it) => {
     const P = PROD[it.p];
     if (P.kind === 'simple') return num(P.preis);
+    if (P.kind === 'gen') {
+      let g = byMeat(P.preis, it.m);
+      (it.ex || []).forEach((id) => { g = plus(g, num((P.ex.find((x) => x.id === id) || {}).preis)); });
+      return g;
+    }
     if (P.kind === 'teller') return byMeat(T.preis, it.m);
     if (P.kind === 'menu') return byMeat(P.m.preis, it.m);
     let n = byMeat(sorte(it.s)[P.form], it.m);
@@ -4470,13 +4736,19 @@ function ebAb(key) {
   /* Name und Details – so stehen sie im Warenkorb und auf dem Bestellschein */
   const title = (it) => {
     const P = PROD[it.p], meat = it.m ? ' · ' + MEAT[it.m] : '';
-    if (P.kind === 'doener') { const so = sorte(it.s); return P.name + ' · ' + so.name + (so.veggie ? ' (veggie)' : '') + meat; }
+    if (P.kind === 'doener') { const n = sname(it); return (n.indexOf(P.name) === 0 ? n : P.name + ' · ' + n) + meat; }
+    if (P.kind === 'gen') return P.name + meat;
     if (P.kind === 'teller') return P.name + meat;
     if (P.kind === 'menu') return P.name + (it.als ? ' als ' + FORM[it.als] : '') + meat;
     return P.name;
   };
+  const exList = (it) => (PROD[it.p].kind === 'gen' ? PROD[it.p].ex : EXTRAS);
   const details = (it) => {
     const d = [];
+    if (it.w) PROD[it.p].wahl.forEach((w) => {
+      const t = [].concat(it.w[w.key] || []).join(' + ');
+      d.push(t ? (w.kurz ? w.kurz + (w.kurz === 'mit' ? ' ' : ': ') : '') + t : (w.kurz || w.label.replace(/\?$/, '')) + ' fehlt');
+    });
     if (it.side) d.push('mit ' + SIDE[it.side]);
     if (it.dazu && it.dazu.length) d.push('mit ' + list(it.dazu.map((id) => DAZU.find((x) => x.id === id).name)));
     if (it.km) d.push(it.km.length === 2 ? 'Ketchup + Mayo' : it.km.length ? 'nur ' + (it.km[0] === 'mayo' ? 'Mayo' : 'Ketchup') : 'ohne Ketchup & Mayo');
@@ -4486,7 +4758,7 @@ function ebAb(key) {
     }
     if (it.sauce) d.push(it.sauce.length ? 'Soße: ' + it.sauce.map((k) => SAUCE[k]).join(' + ') : 'ohne Soße');
     if (it.heat != null) d.push(HEAT[it.heat]);
-    if (it.ex && it.ex.length) d.push('+ ' + it.ex.map((id) => EXTRAS.find((x) => x.id === id).name).join(', '));
+    if (it.ex && it.ex.length) d.push('+ ' + it.ex.map((id) => (exList(it).find((x) => x.id === id) || {}).name).join(', '));
     if (it.drink != null) { const dr = DRINKS.find((x) => x.id === it.drink); d.push(dr ? 'Getränk: ' + dr.name : 'Getränk fehlt'); }
     return d.join(' · ');
   };
@@ -4615,9 +4887,16 @@ function ebAb(key) {
     schlank: SVG('<path d="M25 13h14v40a3.5 3.5 0 0 1-3.5 3.5h-7A3.5 3.5 0 0 1 25 53z"' + F + '/><path d="M26.5 8h11l1.5 5H25z"/><path d="M25 22h14M25 47h14"' + SOFT + '/><path d="M28 36l8-6"' + SOFT + '/>'),
     flasche: SVG('<path d="M28 6h8v6c0 2.5 6 4.5 6 10.5V53a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V22.5c0-6 6-8 6-10.5z"' + F + '/><path d="M27 6h10"/><path d="M22 31h20M22 45h20"' + SOFT + '/>'),
     becher: SVG('<path d="M18 19h28l-3 33.5a4 4 0 0 1-4 3.5H25a4 4 0 0 1-4-3.5z"' + F + '/><path d="M15 13h34v6H15z"/><path d="M20.5 30h23M21.6 42h20.8"' + SOFT + '/>'),
-    beutel: SVG('<path d="M19 21h26v29a6 6 0 0 1-6 6H25a6 6 0 0 1-6-6z"' + F + '/><path d="M19 21l2-4h22l2 4"/><path d="M37 17l7-12"/><path d="M19 32h26"' + SOFT + '/><path d="M27 41h10"' + SOFT + '/>')
+    beutel: SVG('<path d="M19 21h26v29a6 6 0 0 1-6 6H25a6 6 0 0 1-6-6z"' + F + '/><path d="M19 21l2-4h22l2 4"/><path d="M37 17l7-12"/><path d="M19 32h26"' + SOFT + '/><path d="M27 41h10"' + SOFT + '/>'),
+    pizza: SVG('<circle cx="32" cy="32" r="25"' + F + '/><circle cx="32" cy="32" r="19.5"/><path d="M32 12.5v39M15.1 22.3l33.8 19.4M15.1 41.7l33.8-19.4"' + SOFT + '/><circle cx="25" cy="25.5" r="2.8"/><circle cx="40" cy="24" r="2.8"/><circle cx="39" cy="39.5" r="2.8"/><circle cx="24" cy="40" r="2.8"/>'),
+    salat: SVG('<path d="M7 31h50a25 22 0 0 1-50 0z"' + F + '/><path d="M12.5 31c-1.5-6.5 3.5-11.5 9.5-9.5 1-6.5 9.5-8.5 12.5-2.5 4-4.5 12-2.5 12.5 3.5 4.5-.5 7 4 5.5 8.5"/><path d="M23 21.5l3 9.5M35 18.5l-1 12.5M46 23.5l-3.5 7.5"' + SOFT + '/><path d="M24 54.5h16"/>'),
+    pide: SVG('<path d="M3 33c11-10 47-10 58 0-11 10-47 10-58 0z"' + F + '/><path d="M12 33c9.5-5.5 30.5-5.5 40 0-9.5 5.5-30.5 5.5-40 0z"/><path d="M20 32.5h.01M26.5 35h.01M33 31.5h.01M39.5 35h.01M45 32.5h.01" stroke-width="3.2"/>'),
+    burger: SVG('<path d="M11 28c0-9.5 9.5-15.5 21-15.5S53 18.5 53 28z"' + F + '/><path d="M23 19.5h.01M32 17.5h.01M41 19.5h.01" stroke-width="3"/><path d="M9 34.5c3.5 3 7.5 3 11 0 3.5 3 7.5 3 11 0 3.5 3 7.5 3 11 0 3.5 3 7.5 3 11 0"/><path d="M10 41h44"/><path d="M11 45h42v2.5a6.5 6.5 0 0 1-6.5 6.5h-29A6.5 6.5 0 0 1 11 47.5z"' + F + '/>'),
+    pfanne: SVG('<path d="M10 31h44v10a11 11 0 0 1-11 11H21a11 11 0 0 1-11-11z"' + F + '/><path d="M3.5 33.5H10M54 33.5h6.5"/><path d="M13.5 31c2-5 6-4.5 8-1 2-4.5 7-4.5 9 0 2-4.5 7-4.5 9 0 2-3.5 6-4 8 1"/><path d="M25 21c-2.5-3 2.5-5 0-9M33 21c-2.5-3 2.5-5 0-9M41 21c-2.5-3 2.5-5 0-9"' + SOFT + '/>'),
+    fingerfood: SVG('<ellipse cx="23" cy="38" rx="15" ry="12"' + F + '/><ellipse cx="23" cy="38" rx="7.5" ry="5.5"/><path d="M37.5 10.5l15 27a4.2 4.2 0 0 1-7.4 4L30.3 14.6a4.2 4.2 0 0 1 7.2-4.1z"' + F + '/><path d="M40.5 20l4 7.5M45 28.5l2.5 4.5"' + SOFT + '/>'),
+    kids: SVG('<path d="M13 27h38v23a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5z"' + F + '/><path d="M13 27l6-11h26l6 11"/><path d="M32 32.5l2.7 5.4 6 .9-4.4 4.2 1 6L32 46.2 26.7 49l1-6-4.4-4.2 6-.9z"/>'),
   };
-  const SORTE_ICO = { original: 'spiess', wedding: 'mehr', kreuzberg: 'kaese', schoeneberg: 'gemuese', neukoelln: 'pommes', tempelhof: 'gemischt', moabit: 'veggie' };
+  const SORTE_ICO = { chilicheese: 'kaese', original: 'spiess', wedding: 'mehr', kreuzberg: 'kaese', schoeneberg: 'gemuese', neukoelln: 'pommes', tempelhof: 'gemischt', moabit: 'veggie' };
   const SNACK_ICO = { currywurst: 'currywurst', nuggets4: 'nuggets', nuggets6: 'nuggets', pommes: 'pommes', suesskartoffel: 'pommes' };
   const DRINK_ICO = { vio: 'flasche', 'red-bull': 'schlank', ayran: 'becher', 'capri-sonne': 'beutel' };
 
@@ -4637,13 +4916,24 @@ function ebAb(key) {
   document.querySelectorAll('[data-ab-ico]').forEach((e) => { e.innerHTML = ico(e.dataset.abIco); });
 
   /* ---------- Speisekarte (Schritt 1): Zeilen einmal bauen, danach nur Preise und Zähler auffrischen ---------- */
-  const row = (icon, name, sub) => {
+  const row = (icon, name, sub, al) => {
     const li = el('li', 'ab-row'), i = el('span', 'ab-ico'), t = el('span', 'ab-rt');
     i.innerHTML = ico(icon); i.setAttribute('aria-hidden', 'true');
-    t.append(el('strong', '', name)); if (sub) t.append(el('small', '', sub));
+    t.append(el('strong', '', name), el('small', '', sub || ''));
+    if (al) t.append(el('small', 'ab-al', al));
     li.append(i, t, el('b', 'ab-incart'), el('em', 'ab-rp'));
     return li;
   };
+  /* Kompakte Zeile für lange Listen: Nummer wie auf der Karte, Name, Zutaten, Allergene, Preis */
+  const crow = (P, a) => {
+    const li = el('li', 'ab-row is-c'), t = el('span', 'ab-rt');
+    t.append(el('strong', '', a.name));
+    if (a.info) t.append(el('small', '', a.info));
+    if (a.al) t.append(el('small', 'ab-al', a.al));
+    li.append(el('span', 'ab-nr', a.nr || ''), t, el('b', 'ab-incart'), el('em', 'ab-rp', num(P.preis) ? euro(num(P.preis)) : ''));
+    return li;
+  };
+  const hasOpts = (p) => { const f = feat({ p }); return !!(f.meat || f.sauce || f.ing || f.wahl || f.gex); };
   const goBtn = (label) => { const b = el('button', 'ab-plus ab-go', '+'); b.type = 'button'; b.setAttribute('aria-label', label); return b; };
 
   /* Döner: Sandwich | Dürüm | Box, dann die Sorten */
@@ -4657,7 +4947,7 @@ function ebAb(key) {
   });
   const sortenBox = $('.ab-sorten');
   const sortenRows = SORTEN.map((x) => {
-    const li = row(SORTE_ICO[x.id] || 'spiess', x.name + (x.veggie ? ' (veggie)' : ''), x.info);
+    const li = row(SORTE_ICO[x.id] || 'spiess', x.name, x.info, x.al);
     const b = goBtn('');
     b.addEventListener('click', () => openSheet({ p: form, s: x.id, m: meatPref }));
     li.append(b); sortenBox.append(li);
@@ -4672,29 +4962,33 @@ function ebAb(key) {
     const i = el('span', 'ab-ico ab-ico-big'); i.innerHTML = ico('teller'); i.setAttribute('aria-hidden', 'true');
     const t = el('div', 'ab-ft');
     const sides = (T.beilage || []).map((k) => SIDE[k]).filter(Boolean);
+    if (T.nr) t.append(el('span', 'ab-ft-nr', T.nr));
     t.append(el('strong', '', T.name), el('p', '', (sides.length ? 'Mit ' + list(sides, ' oder ') + ', Fleisch vom Spieß, Salat und Soßen' : 'Fleisch vom Spieß, Salat und Soßen') + (T.info ? ' – ' + T.info : '') + '.'));
+    if (T.al) t.append(el('small', 'ab-al', T.al));
     const pr = el('p', 'ab-ft-p');
     tellerBtn = el('button', 'btn btn-gold ab-ft-go', 'Bestellen'); tellerBtn.type = 'button';
     tellerBtn.addEventListener('click', () => openSheet({ p: 'teller', m: meatPref }));
     t.append(pr, tellerBtn);
     feature.append(i, t, el('b', 'ab-incart'));
-  } else { $('#ab-c-teller').hidden = true; $('[data-ab-jump="ab-c-teller"]').hidden = true; }
+  } else feature.hidden = true;
 
   /* Sparmenüs */
   if (M.info) $('[data-ab-menue-info]').textContent = M.info;
+  if (M.hinweis) $('[data-ab-menue-hinweis]').textContent = M.hinweis;
   const menuRows = MENUES.map((m) => {
     const p = 'menu:' + m.id, als = (m.als || []).filter((x) => FORM[x]).map((x) => FORM[x]);
-    const li = row(m.als && m.als[0] === 'duerum' ? 'duerum' : m.als && m.als.length ? 'menu' : 'currywurst', PROD[p].name, als.length ? 'als ' + list(als, ' oder ') : 'mit Pommes oder Süßkartoffel');
+    const li = row(m.als && m.als[0] === 'duerum' ? 'duerum' : m.als && m.als.length ? 'menu' : 'currywurst', PROD[p].name,
+      [m.nr, m.info || (als.length ? 'als ' + list(als, ' oder ') : '')].filter(Boolean).join(' · '), m.al);
     const b = goBtn(PROD[p].name + ' bestellen');
     b.addEventListener('click', () => openSheet({ p, m: meatPref }));
     li.append(b); $('.ab-menues').append(li);
     return { m, p, li };
   });
 
-  /* Snacks und Getränke: + legt direkt rein, daneben − und die Anzahl */
+  /* Ohne Auswahl (Getränke, Snacks, Pide …): + legt direkt rein, daneben − und die Anzahl */
   const simpleRows = [];
-  const simple = (box, p, icon) => {
-    const P = PROD[p], li = row(icon, P.name), st = el('div', 'ab-step');
+  const stepper = (li, p) => {
+    const P = PROD[p], st = el('div', 'ab-step');
     const minus = el('button', 'ab-plus ab-minus', '−'); minus.type = 'button'; minus.setAttribute('aria-label', 'Eins weniger: ' + P.name);
     const out = el('output', '', '0');
     const plusB = el('button', 'ab-plus', '+'); plusB.type = 'button'; plusB.setAttribute('aria-label', P.name + ' hinzufügen');
@@ -4705,22 +4999,71 @@ function ebAb(key) {
     });
     plusB.addEventListener('click', () => { const it = add({ p, qty: 1 }); if (it) { toast(drin(it)); renderCart(); save(); } });
     st.append(minus, out, plusB);
-    li.querySelector('.ab-rp').textContent = num(P.preis) ? euro(num(P.preis)) : '';
-    li.append(st); box.append(li);
+    li.append(st);
     simpleRows.push({ p, st, out });
   };
-  SNACKS.forEach((x) => simple($('.ab-list[data-kind="snack"]'), 'snack:' + x.id, SNACK_ICO[x.id] || 'pommes'));
-  DRINKS.forEach((x) => simple($('.ab-list[data-kind="drink"]'), 'drink:' + x.id, DRINK_ICO[x.id] || 'dose'));
-  [['ab-c-menues', MENUES], ['ab-c-snacks', SNACKS], ['ab-c-drinks', DRINKS], ['ab-c-doener', SORTEN]].forEach(([id, a]) => {
-    if (a.length) return;
-    $('#' + id).hidden = true; $('[data-ab-jump="' + id + '"]').hidden = true;
+  DRINKS.forEach((x) => {
+    const p = 'drink:' + x.id, li = row(DRINK_ICO[x.id] || 'dose', PROD[p].name, [x.nr, x.info].filter(Boolean).join(' · '), x.al);
+    li.querySelector('.ab-rp').textContent = num(x.preis) ? euro(num(x.preis)) : '';
+    stepper(li, p); $('.ab-list[data-kind="drink"]').append(li);
+  });
+  /* Gruppen: jede steht dort, wo im HTML data-gruppe="…" steht */
+  const genRows = [];
+  GRUPPEN.forEach((g) => {
+    const box = $('[data-gruppe="' + g.id + '"]');
+    if (!box) return;
+    g.artikel.forEach((a) => {
+      const p = 'g:' + a.id, P = PROD[p], li = crow(P, a);
+      if (hasOpts(p)) {
+        const b = goBtn(P.name + ' bestellen');
+        b.addEventListener('click', () => openSheet({ p, m: meatPref }));
+        li.append(b); genRows.push({ p, li });
+      } else stepper(li, p);
+      box.append(li);
+    });
+  });
+  if (DIPS.length) $$('[data-ab-dips]').forEach((x) => { x.textContent = DIPS.join(' · '); });
+  if (K.fleischHinweis) $$('[data-ab-fleisch-hinweis]').forEach((x) => { x.textContent = K.fleischHinweis; });
+  if (EXTRAS.length) $$('[data-ab-extras]').forEach((x) => { x.textContent = EXTRAS.map((e) => e.name + ' ' + (num(e.preis) ? euro(num(e.preis)) : '')).join(' · '); });
+  $$('[data-ab-gex]').forEach((x) => { const g = GRUPPEN.find((y) => y.id === x.dataset.abGex); x.hidden = !(g && g.extras && g.extras.length); if (!x.hidden) x.querySelector('span').textContent = named(g.extras).map((e) => e.name.replace(/ \(.*\)$/, '') + ' +' + euro(num(e.preis))).join(' · '); });
+  $$('[data-ico]', dlg).forEach((x) => { x.innerHTML = ico(x.dataset.ico); });
+  /* Leere Abschnitte (und ihre Knöpfe oben) ausblenden */
+  $$('.ab-pane[data-pane="1"] .ab-sec').forEach((sec) => {
+    $$('.ab-sub-sec', sec).forEach((x) => { x.hidden = !$('.ab-row', x); });
+    if ($('.ab-row', sec) || (T && sec.contains(feature))) return;
+    sec.hidden = true;
+    const c = $('[data-ab-jump="' + sec.id + '"]'); if (c) c.hidden = true;
   });
   if (K.stand) $('[data-ab-stand]').textContent = ', Stand ' + K.stand;
-  $$('[data-ab-jump]').forEach((b) => b.addEventListener('click', () => {
+  const cats = $('.ab-cats'), chips = $$('[data-ab-jump]', cats);
+  let jumping = 0;
+  const markChip = (id) => chips.forEach((c) => {
+    const on = c.dataset.abJump === id;
+    if (on === c.classList.contains('is-on')) return;
+    c.classList.toggle('is-on', on);
+    if (!on) { c.removeAttribute('aria-current'); return; }
+    c.setAttribute('aria-current', 'true');
+    const l = c.offsetLeft - 12;                                  // aktiven Knopf in der Leiste sichtbar halten
+    if (l < cats.scrollLeft || c.offsetLeft + c.offsetWidth > cats.scrollLeft + cats.clientWidth) { try { cats.scrollTo({ left: l, behavior: 'smooth' }); } catch (e) { cats.scrollLeft = l; } }
+  });
+  chips.forEach((b) => b.addEventListener('click', () => {
     const h = $('#' + b.dataset.abJump);
-    const top = h.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - $('.ab-cats').offsetHeight - 10;
+    const top = h.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - cats.offsetHeight - 10;
+    markChip(b.dataset.abJump); jumping = Date.now();
     try { scroller.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) { scroller.scrollTop = top; }
   }));
+  let spyRaf = 0;
+  scroller.addEventListener('scroll', () => {
+    if (spyRaf || step !== 1 || Date.now() - jumping < 700) return;
+    spyRaf = requestAnimationFrame(() => {
+      spyRaf = 0;
+      const line = cats.getBoundingClientRect().bottom + 40;
+      let id = '';
+      $$('.ab-pane[data-pane="1"] .ab-sec').forEach((sec) => { if (!sec.hidden && sec.getBoundingClientRect().top <= line) id = sec.id; });
+      const first = chips.find((c) => !c.hidden);
+      markChip(id || (first ? first.dataset.abJump : ''));
+    });
+  }, { passive: true });
   if (C.lieferdienstUrl) {
     const box = $('[data-ab-delivery]'), a = $('a', box);
     a.href = C.lieferdienstUrl;
@@ -4735,10 +5078,13 @@ function ebAb(key) {
     const meatName = MEAT[meatPref];
     sortenRows.forEach(({ x, li, b }) => {
       const v = x[form], n = byMeat(v, meatPref);
+      li.hidden = v == null;                                            // z. B. Chili Cheese Döner gibt es nur im Fladenbrot
+      li.querySelector('.ab-rt strong').textContent = (x.namen && x.namen[form]) || x.name;
+      li.querySelector('.ab-rt small').textContent = [x.nr && x.nr[form], form === 'box' && x.boxInfo ? x.boxInfo : x.info].filter(Boolean).join(' · ');
       li.querySelector('.ab-rp').textContent = n ? euro(n) : '';
       const c = inCart((it) => it.p === form && it.s === x.id);
       li.querySelector('.ab-incart').textContent = c ? c + '×' : '';
-      b.setAttribute('aria-label', FORM[form] + ' ' + x.name + (Array.isArray(v) ? ', ' + meatName : '') + (n ? ', ' + short(n) + ' Euro' : '') + ' – bestellen');
+      b.setAttribute('aria-label', FORM[form] + ' ' + ((x.namen && x.namen[form]) || x.name) + (Array.isArray(v) ? ', ' + meatName : '') + (n ? ', ' + short(n) + ' Euro' : '') + ' – bestellen');
     });
     if (T) {
       const p = [].concat(T.preis).map(num);
@@ -4757,6 +5103,10 @@ function ebAb(key) {
     simpleRows.forEach(({ p, st, out }) => {
       const c = inCart((it) => it.p === p);
       out.textContent = c; st.classList.toggle('is-zero', !c);
+    });
+    genRows.forEach(({ p, li }) => {
+      const c = inCart((it) => it.p === p);
+      li.querySelector('.ab-incart').textContent = c ? c + '×' : '';
     });
   };
 
@@ -4777,7 +5127,7 @@ function ebAb(key) {
       q.append(minus, out, plusB);
       li.append(q);
       if (d) li.append(el('p', '', d));
-      if (PROD[it.p].kind !== 'simple') {
+      if (PROD[it.p].kind !== 'simple' && (PROD[it.p].kind !== 'gen' || hasOpts(it.p))) {
         const acts = el('div', 'ab-item-acts');
         const ed = el('button', '', 'Ändern'); ed.type = 'button'; ed.dataset.abEdit = idx; ed.setAttribute('aria-label', 'Ändern: ' + title(it));
         acts.append(ed); li.append(acts);
@@ -4798,7 +5148,7 @@ function ebAb(key) {
   };
 
   /* Überschrift: „Speisekarte“, solange man nur schaut */
-  const LEADS = { karte: 'Alles von den Tafeln im Laden. Tipp auf + und bestell zum Abholen – bezahlt wird vor Ort.', order: 'Tipp auf +, such dir die Soße aus – fertig. Bezahlt wird beim Abholen.' };
+  const LEADS = { karte: 'Unsere ganze Karte – vom Döner bis zur Pizza. Tipp auf ein Gericht und bestell zum Abholen, bezahlt wird vor Ort.', order: 'Tipp auf +, such dir die Soße aus – fertig. Bezahlt wird beim Abholen.' };
   const setMode = (m) => {
     mode = m === 'karte' ? 'karte' : 'order';
     dlg.dataset.mode = mode;
@@ -4853,16 +5203,36 @@ function ebAb(key) {
   const SAUCE_DOT = { kraeuter: '#CBDCA0', knoblauch: '#F4EEE2', scharf: '#E0402A' };
   const renderSheet = () => {
     const f = feat(cur), P = PROD[cur.p], so = P.kind === 'doener' ? sorte(cur.s) : null;
-    const priceSrc = P.kind === 'doener' ? so[P.form] : P.kind === 'teller' ? T.preis : P.kind === 'menu' ? P.m.preis : null;
+    const priceSrc = P.kind === 'doener' ? so[P.form] : P.kind === 'teller' ? T.preis : P.kind === 'menu' ? P.m.preis : P.kind === 'gen' ? P.preis : null;
     group('als', !!f.als, () => (f.als || []).map((x) => opt('radio', 'ab-als', x, FORM[x], '', cur.als === x)));
     group('fleisch', !!f.meat, () => Object.keys(MEAT).map((m) => { const n = byMeat(priceSrc, m); return opt('radio', 'ab-fleisch', m, MEAT[m], n ? euro(n) : '', cur.m === m); }));
-    group('beilage', !!f.side, () => (f.side || []).map((k) => opt('radio', 'ab-beilage', k, SIDE[k], '', cur.side === k)));
+    group('beilage', !!f.side && f.side.length > 1, () => (f.side || []).map((k) => opt('radio', 'ab-beilage', k, SIDE[k], '', cur.side === k)));
     if (f.side) $('legend', fs('beilage')).textContent = list(f.side.map((k) => SIDE[k]), ' oder ') + '?';
     group('dazu', !!f.dazu, () => DAZU.map((d) => opt('checkbox', 'ab-dazu', d.id, 'mit ' + d.name, num(d.preis) ? '+ ' + euro(num(d.preis)) : '', (cur.dazu || []).includes(d.id))));
     group('sauce', !!f.sauce, () => SAUCE_ORDER.map((k) => opt('checkbox', 'ab-sosse', k, SAUCE[k], '', (cur.sauce || []).includes(k), SAUCE_DOT[k])));
     group('ing', !!f.ing, () => ING_ORDER.map((k) => opt('checkbox', 'ab-zutat', k, ING[k], '', (cur.ing || []).includes(k))));
     group('km', !!f.km, () => [['ketchup', 'Ketchup'], ['mayo', 'Mayo']].map(([k, n]) => opt('checkbox', 'ab-km', k, n, '', (cur.km || []).includes(k))));
-    group('extras', !!f.extras, () => EXTRAS.map((x) => opt('checkbox', 'ab-extra', x.id, x.name, num(x.preis) ? '+ ' + euro(num(x.preis)) : '', (cur.ex || []).includes(x.id))));
+    group('extras', !!(f.extras || f.gex), () => (f.gex || EXTRAS).map((x) => opt('checkbox', 'ab-extra', x.id, x.name, num(x.preis) ? '+ ' + euro(num(x.preis)) : '', (cur.ex || []).includes(x.id))));
+    let exh = $('.ab-ex-hint', fs('extras'));
+    if (!exh) { exh = el('p', 'ab-hint ab-ex-hint'); fs('extras').append(exh); }
+    exh.textContent = P.kind === 'gen' && P.g.extrasHinweis ? P.g.extrasHinweis : '';
+    exh.hidden = !exh.textContent;
+    /* Auswahl: Dip, Kids-Box, Zwiebeln … (eine Option oder genau „anzahl“ verschiedene) */
+    const wb = fs('wahl');
+    wb.hidden = !f.wahl;
+    wb.replaceChildren(...(f.wahl || []).map((w) => {
+      const box = el('fieldset', 'ab-fs'), lg = el('legend', '', w.label), opts = el('div', 'ab-opts ab-seg');
+      box.dataset.w = w.key;
+      if (w.anzahl > 1) lg.append(' ', el('small', '', 'zwei verschiedene'.replace('zwei', w.anzahl === 2 ? 'zwei' : String(w.anzahl))));
+      const sel = [].concat(cur.w[w.key] || []);
+      w.optionen.forEach((o) => {
+        const l = opt(w.anzahl > 1 ? 'checkbox' : 'radio', 'ab-w-' + w.key, o, o, '', sel.includes(o));
+        if (w.anzahl > 1 && !sel.includes(o) && sel.length >= w.anzahl) l.querySelector('input').disabled = true;
+        opts.append(l);
+      });
+      box.append(lg, opts);
+      return box;
+    }));
     fs('heat').hidden = !f.heat;
     $$('input[name="ab-heat"]', sheet).forEach((i) => { i.checked = +i.value === (cur.heat || 0); });
     const drink = fs('drink'), sel = $('select', drink);
@@ -4873,7 +5243,7 @@ function ebAb(key) {
       drinkOpts(f.drink).forEach((d, i) => { sel.options[i + 1].value = d.id; });
       sel.value = cur.drink || '';
     }
-    wish.hidden = !(f.ing || f.km || f.extras || f.heat);
+    wish.hidden = !(f.ing || f.km || f.extras || f.gex || f.heat);
   };
   const val = (n) => { const i = $('input[name="' + n + '"]:checked', sheet); return i ? i.value : undefined; };
   const vals = (n) => $$('input[name="' + n + '"]:checked', sheet).map((i) => i.value);
@@ -4881,6 +5251,7 @@ function ebAb(key) {
     if (feat(cur).meat && val('ab-fleisch')) meatPref = val('ab-fleisch');
     cur = norm({ p: cur.p, s: cur.s, als: val('ab-als') || cur.als, m: meatPref, side: val('ab-beilage') || cur.side,
       dazu: vals('ab-dazu'), km: vals('ab-km'), ex: vals('ab-extra'), drink: $('select', fs('drink')).value, qty: cur.qty,
+      w: (feat(cur).wahl || []).reduce((o, w) => { o[w.key] = w.anzahl > 1 ? vals('ab-w-' + w.key) : val('ab-w-' + w.key); return o; }, {}),
       ing: vals('ab-zutat'), sauce: vals('ab-sosse'), heat: +(val('ab-heat') || 0) });
   };
   /* Extrawünsche: kurz zusammengefasst in der Überschrift */
@@ -4888,13 +5259,14 @@ function ebAb(key) {
     const d = [];
     if (cur.ing && cur.ing.length < ING_ORDER.length) d.push('ohne ' + list(ING_ORDER.filter((k) => !cur.ing.includes(k)).map((k) => ING[k])));
     if (cur.km && cur.km.length < 2) d.push(cur.km.length ? 'nur ' + (cur.km[0] === 'mayo' ? 'Mayo' : 'Ketchup') : 'ohne Ketchup & Mayo');
-    if (cur.ex && cur.ex.length) d.push('+ ' + cur.ex.map((id) => EXTRAS.find((x) => x.id === id).name).join(', '));
+    if (cur.ex && cur.ex.length) d.push('+ ' + cur.ex.map((id) => (exList(cur).find((x) => x.id === id) || {}).name).join(', '));
     if (cur.heat) d.push(HEAT[cur.heat]);
     return d.join(' · ');
   };
   const sheetSum = () => {
     const l = line(cur), w = wishText();
-    $('.ab-wish-sum', sheet).textContent = w || 'z. B. ohne Gurken, Extra Käse, schärfer';
+    const gex = feat(cur).gex;
+    $('.ab-wish-sum', sheet).textContent = w || (gex ? 'z. B. ' + gex.slice(0, 2).map((x) => x.name.replace(/ \(.*\)$/, '')).join(' oder ') : feat(cur).ing ? 'z. B. ohne Gurken, Extra Käse, schärfer' : 'z. B. Extra Käse, schärfer');
     wish.classList.toggle('has-wish', !!w);
     const narrow = window.matchMedia('(max-width: 700px)').matches;     // auf dem Handy kürzer, damit es in eine Zeile passt
     $('.ab-add', sheet).textContent = (edit >= 0 ? 'Speichern' : narrow ? 'Hinzufügen' : 'In die Bestellung') + (l != null ? ' · ' + euro(l) : '');
@@ -4907,9 +5279,11 @@ function ebAb(key) {
     if (cur.m) meatPref = cur.m;
     const P = PROD[cur.p];
     const so = P.kind === 'doener' ? sorte(cur.s) : null;
-    $('#ab-sh-title').textContent = P.kind === 'doener' ? P.name + ' ' + so.name : P.kind === 'teller' ? T.name : P.name;
-    $('.ab-sh-sub', sheet).textContent = P.kind === 'doener' ? [P.form === 'box' && so.boxInfo ? so.boxInfo : so.info, FORM_SUB[P.form]].filter(Boolean).join(' · ') : P.kind === 'teller' ? T.info || '' : M.info || '';
-    $('.ab-sh-ico', sheet).innerHTML = ico(P.kind === 'doener' ? P.form : P.kind === 'teller' ? 'teller' : P.m.als && P.m.als[0] === 'duerum' ? 'duerum' : P.m.als && P.m.als.length ? 'menu' : 'currywurst');
+    const n = P.kind === 'doener' ? sname(cur) : '';
+    $('#ab-sh-title').textContent = P.kind === 'doener' ? (n.indexOf(P.name) === 0 ? n : P.name + ' ' + n) : P.kind === 'teller' ? T.name : P.name;
+    $('.ab-sh-sub', sheet).textContent = P.kind === 'doener' ? [P.form === 'box' && so.boxInfo ? so.boxInfo : so.info, FORM_SUB[P.form]].filter(Boolean).join(' · ')
+      : P.kind === 'teller' ? T.info || '' : P.kind === 'gen' ? P.a.info || '' : P.m.beilage ? P.m.info || '' : [P.m.info, M.info].filter(Boolean).join(' · ');
+    $('.ab-sh-ico', sheet).innerHTML = ico(P.kind === 'doener' ? P.form : P.kind === 'teller' ? 'teller' : P.kind === 'gen' ? P.g.icon || 'menu' : P.m.als && P.m.als[0] === 'duerum' ? 'duerum' : P.m.als && P.m.als.length ? 'menu' : 'currywurst');
     renderSheet();
     wish.open = !!wishText();
     shErr.textContent = '';
@@ -4937,6 +5311,12 @@ function ebAb(key) {
 
   shForm.addEventListener('change', (e) => {
     readSheet();
+    const w = (feat(cur).wahl || []).find((x) => 'ab-w-' + x.key === e.target.name);
+    if (w && w.anzahl > 1) {                                   // genau „anzahl“ verschiedene: weitere sperren, sobald voll
+      const boxes = $$('input[name="' + e.target.name + '"]', sheet), n = boxes.filter((i) => i.checked).length;
+      boxes.forEach((i) => { i.disabled = !i.checked && n >= w.anzahl; });
+    }
+    if (w) shErr.textContent = '';
     if (e.target.name === 'ab-fleisch') refreshMenu();
     if (e.target.name === 'ab-drink' && cur.drink) shErr.textContent = '';
     sheetSum();
@@ -4951,6 +5331,13 @@ function ebAb(key) {
       shErr.textContent = 'Bitte such dir noch ein Getränk aus.';
       fs('drink').after(shErr);
       $('select', fs('drink')).focus();
+      return;
+    }
+    const miss = (feat(cur).wahl || []).find((w) => (w.anzahl > 1 ? (cur.w[w.key] || []).length < w.anzahl : !cur.w[w.key]));
+    if (miss) {
+      shErr.textContent = miss.fehlt || 'Bitte such dir noch etwas aus: ' + miss.label.replace(/\?$/, '') + '.';
+      const box = $('[data-w="' + miss.key + '"]', sheet);
+      if (box) { box.after(shErr); box.scrollIntoView({ block: 'nearest' }); const i = $('input:not(:disabled)', box); if (i) i.focus({ preventScroll: true }); }
       return;
     }
     const wasEdit = edit >= 0;
