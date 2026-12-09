@@ -6,7 +6,7 @@
 <title>Echte Bärliner Augsburg-Haunstetten | Döner heiß vom Spieß</title>
 <script data-sec="testmodus">
 /* --- Testmodus (nur mit ?test in der Adresse): zeigt oben, was ein Tipp trifft, und Fehler – für Bildschirmfotos --- */
-window.EB_VERSION = '2026-12-08a';
+window.EB_VERSION = '2026-12-09a';
 (() => {
   if (!/[?&#]test\b/.test(location.search + location.hash)) return;
   const box = document.createElement('div');
@@ -31,7 +31,7 @@ window.EB_VERSION = '2026-12-08a';
 })();
 </script>
 <noscript><style>[data-needs],.js-only{display:none!important}</style></noscript>
-<meta name="description" content="Echte Bärliner in Augsburg-Haunstetten: Berliner Döner frisch vom Spieß – im Brot, in der Box oder auf dem Teller. Albert-Leidl-Straße 6, 86179 Augsburg.">
+<meta name="description" content="Echte Bärliner Augsburg-Haunstetten: Berliner Döner frisch vom Spieß, Pizza, Pide und mehr – zum Abholen oder geliefert. Albert-Leidl-Straße 6, Augsburg.">
 <meta name="theme-color" content="#0F0E0C">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://echteberliner.site/">
@@ -52,6 +52,7 @@ window.EB_VERSION = '2026-12-08a';
   "@type": "Restaurant",
   "name": "Echte Bärliner Augsburg-Haunstetten",
   "url": "https://echteberliner.site/",
+  "telephone": "+49 821 56 75 39 66",
   "servesCuisine": "Döner",
   "address": {
     "@type": "PostalAddress",
@@ -61,7 +62,11 @@ window.EB_VERSION = '2026-12-08a';
     "addressRegion": "Bayern",
     "addressCountry": "DE"
   },
-  "hasMap": "https://www.google.com/maps/search/?api=1&query=Albert-Leidl-Stra%C3%9Fe+6,+86179+Augsburg"
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Albert-Leidl-Stra%C3%9Fe+6,+86179+Augsburg",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday", "https://schema.org/Saturday"], "opens": "11:00", "closes": "22:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Sunday", "opens": "12:00", "closes": "22:00" }
+  ]
 }
 </script>
 <style>
@@ -1775,6 +1780,23 @@ textarea.ab-input{min-height:88px;resize:vertical}
 @keyframes wd-live{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.wd-stage.wd-mini,.wd-stage.wd-mini::before{animation:none}.card-dots i,.al-toggle svg,.st-gh button::after{transition:none}}
 /* ===== /Bereich: handy ===== */
+
+/* ===== Lieferung (laut Speisekarte) ===== */
+.deliv{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:22px;background:#2A2117;box-shadow:inset 0 0 0 1.5px rgba(217,169,58,.45)}
+.deliv p{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted-2)}
+.deliv .deliv-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;color:var(--paper)}
+.deliv-h strong{font-size:20px;font-weight:900;font-stretch:112%;letter-spacing:.02em;text-transform:uppercase;color:var(--gold-hi)}
+.deliv-h span{font-size:16px;font-weight:700}
+.deliv-deal{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:14.5px;font-weight:800}
+.deliv-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
+.deliv-acts .btn{min-height:48px;padding:0 18px;font-size:15.5px}
+.deliv-acts svg{flex:none}
+.order-copy .order-deliv{max-width:520px;padding:14px 18px;border-radius:18px;background:rgba(15,14,12,.08);font-size:16px;line-height:1.5}
+.order-deliv a{color:inherit;font-weight:800;text-underline-offset:3px}
+.ab-deliv{margin:-12px 0 22px;max-width:640px;padding:12px 16px;border-radius:16px;background:#2A2117;box-shadow:inset 0 0 0 1px rgba(217,169,58,.4);font-size:14.5px;line-height:1.5;color:var(--muted-2)}
+.ab-deliv b{color:var(--gold-hi)}
+.ab-deliv a{color:var(--gold-hi);font-weight:700}
+@media (max-width:700px){.deliv{padding:18px}.deliv-acts .btn{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -1914,7 +1936,8 @@ textarea.ab-input{min-height:88px;resize:vertical}
       </div>
       <div class="facts enter" style="--i:4">
         <div class="fact"><small>Adresse</small><span>Albert-Leidl-Str. 6, 86179 Augsburg-Haunstetten</span></div>
-        <div class="fact" data-needs="telefon"><small>Telefon</small><a class="js-tel js-tel-text" href="#">–</a></div>
+        <div class="fact" data-needs="telefon"><small>Telefon</small><a class="js-tel js-tel-text" href="tel:082156753966">0821 56 75 39 66</a></div>
+        <div class="fact"><small>Wir liefern</small><span>Di–So 12–14 &amp; 17–22 Uhr</span></div>
       </div>
     </div>
 
@@ -2542,15 +2565,24 @@ textarea.ab-input{min-height:88px;resize:vertical}
         <table class="hours">
           <caption>Öffnungszeiten</caption>
           <tbody id="hours-body">
-            <tr><th scope="row">Montag</th><td>geschlossen</td></tr>
-            <tr><th scope="row">Dienstag</th><td>11:30 – 21:00</td></tr>
-            <tr><th scope="row">Mittwoch</th><td>11:30 – 21:00</td></tr>
-            <tr><th scope="row">Donnerstag</th><td>11:30 – 21:30</td></tr>
-            <tr><th scope="row">Freitag</th><td>11:30 – 21:00</td></tr>
-            <tr><th scope="row">Samstag</th><td>11:30 – 21:30</td></tr>
-            <tr><th scope="row">Sonntag</th><td>11:30 – 21:30</td></tr>
+            <tr><th scope="row">Montag</th><td>Ruhetag</td></tr>
+            <tr><th scope="row">Dienstag</th><td>11:00 – 22:00</td></tr>
+            <tr><th scope="row">Mittwoch</th><td>11:00 – 22:00</td></tr>
+            <tr><th scope="row">Donnerstag</th><td>11:00 – 22:00</td></tr>
+            <tr><th scope="row">Freitag</th><td>11:00 – 22:00</td></tr>
+            <tr><th scope="row">Samstag</th><td>11:00 – 22:00</td></tr>
+            <tr><th scope="row">Sonntag</th><td>12:00 – 22:00</td></tr>
           </tbody>
         </table>
+        <div class="deliv" id="lieferung">
+          <p class="deliv-h"><strong>Wir liefern</strong><span>Di–So 12:00–&#8288;14:00 und 17:00–&#8288;22:00 Uhr</span></p>
+          <p>Bestell einfach per Telefon oder WhatsApp – wir bringen dir dein Essen heiß vom Spieß.</p>
+          <p><span class="deliv-deal">Ab 35 € Bestellwert: 1 Liter Getränk gratis</span></p>
+          <div class="deliv-acts">
+            <a class="btn btn-gold" href="tel:082156753966"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>0821 56 75 39 66</a>
+            <a class="btn btn-ghost" href="https://wa.me/491776069870?text=Hallo%20Echte%20B%C3%A4rliner%2C%20ich%20m%C3%B6chte%20eine%20Lieferung%20bestellen%3A%0A%0A" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.2c.3 2.4 2.4 4.6 4.9 5.2l1.3-1.3 2 1-.4 1.4c-3.8.5-8.3-3.6-8.1-7.6l1.5-.5 1 2z"/></svg>WhatsApp 0177 6069870</a>
+          </div>
+        </div>
         <div class="actions">
           <a class="btn btn-gold js-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Albert-Leidl-Stra%C3%9Fe+6,+86179+Augsburg" target="_blank" rel="noopener">Route planen</a>
           <a class="btn btn-ghost js-tel" href="#" data-needs="telefon">Anrufen</a>
@@ -2664,7 +2696,7 @@ textarea.ab-input{min-height:88px;resize:vertical}
             <span class="fq-plus" aria-hidden="true"></span>
           </summary>
           <div class="fq-body"><div class="fq-inner" data-fq-hours>
-            <p>Die Öffnungszeiten stehen bald hier – und unter <a href="#standort">Standort &amp; Öffnungszeiten</a>.</p>
+            <p>Dienstag bis Samstag 11:00 – 22:00 Uhr, Sonntag 12:00 – 22:00 Uhr. Montag ist Ruhetag. Alles zur Anfahrt unter <a href="#standort">Standort &amp; Öffnungszeiten</a>.</p>
           </div></div>
         </details>
 
@@ -2713,7 +2745,7 @@ textarea.ab-input{min-height:88px;resize:vertical}
             <span class="fq-plus" aria-hidden="true"></span>
           </summary>
           <div class="fq-body"><div class="fq-inner" data-fq-order>
-            <p>Infos dazu stehen bald hier. Bis dahin: Komm einfach vorbei – wir machen dir deinen Döner frisch vom Spieß.</p>
+            <p>Ja: Bestell zum Abholen per WhatsApp oder ruf an unter <a href="tel:082156753966">0821 56 75 39 66</a>. Und wir liefern Di–So 12:00–&#8288;14:00 und 17:00–&#8288;22:00 Uhr – Ab 35 € Bestellwert: 1 Liter Getränk gratis.</p>
             <div class="fq-acts">
               <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Albert-Leidl-Stra%C3%9Fe+6,+86179+Augsburg" target="_blank" rel="noopener">Route planen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="fq-sr"> (Google Maps, neuer Tab)</span></a>
             </div>
@@ -2758,6 +2790,7 @@ textarea.ab-input{min-height:88px;resize:vertical}
           <a class="btn btn-line-ink js-delivery" href="#" data-needs="lieferdienstUrl" target="_blank" rel="noopener">Online bestellen</a>
           <a class="btn btn-line-ink js-route js-route-fallback" href="https://www.google.com/maps/dir/?api=1&amp;destination=Albert-Leidl-Stra%C3%9Fe+6,+86179+Augsburg" target="_blank" rel="noopener">Route planen</a>
         </div>
+        <p class="order-deliv"><b>Wir liefern auch:</b> Di–So 12:00–&#8288;14:00 und 17:00–&#8288;22:00 Uhr – ruf an unter <a href="tel:082156753966">0821 56 75 39 66</a> oder schreib uns per <a href="https://wa.me/491776069870?text=Hallo%20Echte%20B%C3%A4rliner%2C%20ich%20m%C3%B6chte%20eine%20Lieferung%20bestellen%3A%0A%0A" target="_blank" rel="noopener">WhatsApp</a>. Ab 35 € Bestellwert: 1 Liter Getränk gratis.</p>
       </div>
       <div class="order-visual">
         <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -2902,7 +2935,7 @@ textarea.ab-input{min-height:88px;resize:vertical}
         <div>
           <p><strong>Angaben gemäß § 5 DDG</strong></p>
           <p>ECHTE BÄRLINER Augsburg-Haunstetten<br>Inhaber: Kenan Türkmenoglum<br>Albert-Leidl-Straße 6<br>86179 Augsburg</p>
-          <p>Telefon: <a href="tel:+491776069870">+49 177 6069870</a></p>
+          <p>Telefon: <a href="tel:082156753966">0821 56 75 39 66</a><br>Mobil &amp; WhatsApp: <a href="tel:+491776069870">+49 177 6069870</a></p>
         </div>
       </details>
       <details id="datenschutz">
@@ -2912,7 +2945,7 @@ textarea.ab-input{min-height:88px;resize:vertical}
           <p>Die Website wird über GitHub Pages ausgeliefert (Anbieter: GitHub). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Zugriffsdaten (z.&nbsp;B. IP-Adresse, Zeitpunkt, aufgerufene Seite), um die Website auszuliefern und abzusichern. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Wie lange GitHub diese Daten speichert, steht in der Datenschutzerklärung von GitHub.</p>
           <p>Links zu Google Maps, Lieferdiensten oder Instagram führen zu externen Angeboten. Erst wenn du sie anklickst, gelten deren Datenschutzbestimmungen.</p>
           <p>Bestellen zum Abholen: Deine Auswahl, Abholzeit, dein Name und deine Anmerkung bleiben nur in deinem Browser (bis du den Tab schließt). Die Website speichert und überträgt davon nichts. Erst wenn du auf „Per WhatsApp senden“ tippst, öffnet sich WhatsApp mit dem fertigen Text – und erst wenn du dort sendest, bekommen wir die Nachricht. Dann gelten zusätzlich die Datenschutzhinweise von WhatsApp (Meta). Wir nutzen die Angaben nur, um deine Bestellung zuzubereiten (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO).</p>
-          <p>Verantwortlich: Kenan Türkmenoglum, ECHTE BÄRLINER Augsburg-Haunstetten, Albert-Leidl-Straße 6, 86179 Augsburg, Telefon <a href="tel:+491776069870">+49 177 6069870</a>. Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art.&nbsp;15–20 DSGVO), das Recht, der Verarbeitung zu widersprechen (Art.&nbsp;21 DSGVO), sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde, z.&nbsp;B. dem Bayerischen Landesamt für Datenschutzaufsicht (BayLDA).</p>
+          <p>Verantwortlich: Kenan Türkmenoglum, ECHTE BÄRLINER Augsburg-Haunstetten, Albert-Leidl-Straße 6, 86179 Augsburg, Telefon <a href="tel:082156753966">0821 56 75 39 66</a>. Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art.&nbsp;15–20 DSGVO), das Recht, der Verarbeitung zu widersprechen (Art.&nbsp;21 DSGVO), sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde, z.&nbsp;B. dem Bayerischen Landesamt für Datenschutzaufsicht (BayLDA).</p>
         </div>
       </details>
     </div>
@@ -2973,6 +3006,7 @@ textarea.ab-input{min-height:88px;resize:vertical}
         <section class="ab-pane" data-pane="1" tabindex="-1" aria-labelledby="ab-h1">
           <h3 class="ab-h" id="ab-h1" tabindex="-1">Was darf’s sein?</h3>
           <p class="ab-lead">Tipp auf <b>+</b>, such dir die Soße aus – fertig. Bezahlt wird beim Abholen.</p>
+          <p class="ab-deliv" data-ab-deliv hidden></p>
           <div class="ab-cats" role="group" aria-label="Springen zu">
             <button type="button" data-ab-jump="ab-c-doener">Döner</button>
             <button type="button" data-ab-jump="ab-c-menues">Menüs</button>
@@ -3214,13 +3248,15 @@ textarea.ab-input{min-height:88px;resize:vertical}
    HIER EINTRAGEN – alles, was leer ist, wird auf der Seite ausgeblendet.
    ===================================================================== */
 const CONFIG = {
-  telefon: '',            // z. B. '+49 821 1234567'
+  telefon: '0821 56 75 39 66',   // Festnetz im Laden – erscheint oben, in der Handy-Leiste, beim Bestellen, im Impressum und für Google
   // Bestellen zum Abholen (Seite #abholung): die fertige Bestellung geht als WhatsApp-Nachricht an diese Nummer.
   // Solange sie leer ist, zeigt die Seite am Ende den Bestellzettel zum Vorzeigen an der Theke.
   whatsapp: '+49 177 6069870',   // z. B. '+49 170 1234567' – leer lassen, dann gibt es am Ende einen Bestellzettel für die Theke
   abholVorlauf: 20,       // frühestens so viele Minuten nach der Bestellung abholen
   lieferdienstUrl: '',    // z. B. Link zu Lieferando / Wolt / Uber Eats
   lieferdienstName: '',   // z. B. 'Lieferando' (Button heißt dann „Über Lieferando bestellen“)
+  // Eigene Lieferung (laut Speisekarte): bestellt wird per Telefon oder WhatsApp. Leer lassen = kein Hinweis auf Lieferung.
+  lieferung: { zeiten: 'Di–So 12:00–14:00 und 17:00–22:00 Uhr', aktion: 'Ab 35 € Bestellwert: 1 Liter Getränk gratis' },
   instagramUrl: '',       // z. B. 'https://www.instagram.com/...'
   speisekartePdf: '',     // Link zur kompletten Speisekarte mit Allergenen
   // Speisekarte mit Preisen – so wie auf den Tafeln im Laden. Die Preisliste, die Karten oben und die
@@ -3406,7 +3442,7 @@ const CONFIG = {
   allergeneGeprueft: false,   // erst auf true setzen, wenn die Angaben stimmen – dann verschwindet der Hinweis
   // Öffnungszeiten: '11:00-22:00', 'geschlossen' oder '' (= noch unbekannt).
   // Über Mitternacht geht auch, z. B. '11:00-02:00'.
-  oeffnungszeiten: { mo: 'geschlossen', di: '11:30-21:00', mi: '11:30-21:00', do: '11:30-21:30', fr: '11:30-21:00', sa: '11:30-21:30', so: '11:30-21:30' }
+  oeffnungszeiten: { mo: 'geschlossen', di: '11:00-22:00', mi: '11:00-22:00', do: '11:00-22:00', fr: '11:00-22:00', sa: '11:00-22:00', so: '12:00-22:00' }
 };
 
 /* Kleinster Preis aus CONFIG.karte, z. B. ebAb('sandwich') → 'ab 7,50 €' (Karten oben, FAQ) */
@@ -3441,6 +3477,7 @@ function ebAb(key) {
   if (CONFIG.telefon) ways.push('ruf an');
   if (CONFIG.whatsapp) ways.push('bestell hier zum Abholen');
   if (CONFIG.lieferdienstUrl) ways.push('bestell online');
+  if (CONFIG.lieferung) ways.push('lass dir liefern');
   const orderText = $('#order-text');
   if (orderText && ways.length > 1) orderText.textContent = 'Frisch vom Spieß, schnell auf die Hand. ' + ways.slice(0, -1).join(', ') + ' oder ' + ways[ways.length - 1] + ' – wir freuen uns auf dich.';
   if (CONFIG.speisekartePdf) $$('.js-pdf').forEach((a) => { a.href = CONFIG.speisekartePdf; });
@@ -3469,7 +3506,7 @@ function ebAb(key) {
   const ld = $('script[type="application/ld+json"]');
   if (ld) try {
     const data = JSON.parse(ld.textContent);
-    if (CONFIG.telefon) data.telephone = CONFIG.telefon;
+    if (CONFIG.telefon) data.telephone = CONFIG.telefon.trim().replace(/^0/, '+49 ');
     const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
     const spec = hours.map((v, i) => { const p = parse(v); return p && { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/' + days[i], opens: fmt(p.open), closes: fmt(p.close) }; }).filter(Boolean);
     if (spec.length) data.openingHoursSpecification = spec;
@@ -4380,6 +4417,12 @@ function ebAb(key) {
       a.append(sr(' (neuer Tab)'));
       acts.append(a);
     }
+    const L = C.lieferung;
+    if (L && L.zeiten) {                                    // eigene Lieferung: per Telefon oder WhatsApp
+      const wa = String(C.whatsapp || '').replace(/[^\d]/g, '');
+      kids.push(make('p', {}, ['Und wir liefern: ' + L.zeiten.replace(/–(?=\d)/g, '–\u2060') + '. Bestell einfach ' + (telHref ? 'per Telefon unter ' : '')].concat(telHref ? [make('a', { href: telHref, text: tel }), wa ? ' oder per WhatsApp.' : '.'] : [wa ? 'per WhatsApp.' : 'bei uns.']).concat(L.aktion ? [' ' + L.aktion + '.'] : [])));
+      if (wa) acts.append(make('a', { class: 'btn btn-line-ink', href: 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hallo Echte Bärliner, ich möchte eine Lieferung bestellen:\n\n'), target: '_blank', rel: 'noopener', text: 'Lieferung per WhatsApp' }));
+    }
     kids.push(make('p', { text: 'Oder komm einfach vorbei – Albert-Leidl-Straße 6.' }));
     kids.push(acts);
     orderBox.replaceChildren(...kids);
@@ -5064,6 +5107,14 @@ function ebAb(key) {
       markChip(id || (first ? first.dataset.abJump : ''));
     });
   }, { passive: true });
+  if (C.lieferung && C.lieferung.zeiten) {                      // eigene Lieferung: per Telefon oder WhatsApp
+    const d = $('[data-ab-deliv]'), L = C.lieferung, tel = String(C.telefon || '').trim();
+    d.append(el('b', '', 'Lieber liefern lassen? '), 'Wir liefern ' + L.zeiten.replace(/–(?=\d)/g, '–\u2060') + ' – bestell per ');
+    if (tel) { const a = el('a', '', 'Telefon (' + tel + ')'); a.href = 'tel:' + tel.replace(/[^\d+]/g, ''); d.append(a, waDigits ? ' oder ' : ''); }
+    if (waDigits) { const w = el('a', '', 'WhatsApp'); w.href = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent('Hallo Echte Bärliner, ich möchte eine Lieferung bestellen:\n\n'); w.target = '_blank'; w.rel = 'noopener'; d.append(w); }
+    d.append('.' + (L.aktion ? ' ' + L.aktion + '.' : ''));
+    d.hidden = false;
+  }
   if (C.lieferdienstUrl) {
     const box = $('[data-ab-delivery]'), a = $('a', box);
     a.href = C.lieferdienstUrl;
