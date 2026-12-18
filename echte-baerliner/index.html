@@ -6,7 +6,7 @@
 <title>Echte Bärliner Augsburg-Haunstetten | Döner heiß vom Spieß</title>
 <script data-sec="testmodus">
 /* --- Testmodus (nur mit ?test in der Adresse): zeigt oben, was ein Tipp trifft, und Fehler – für Bildschirmfotos --- */
-window.EB_VERSION = '2026-12-09b';
+window.EB_VERSION = '2026-12-18a';
 (() => {
   if (!/[?&#]test\b/.test(location.search + location.hash)) return;
   const box = document.createElement('div');
@@ -1797,6 +1797,24 @@ textarea.ab-input{min-height:88px;resize:vertical}
 .ab-deliv b{color:var(--gold-hi)}
 .ab-deliv a{color:var(--gold-hi);font-weight:700}
 @media (max-width:700px){.deliv{padding:18px}.deliv-acts .btn{flex:1 1 100%}}
+
+/* ===== Fotos aus der Speisekarte ===== */
+.ab-sec-hd.has-photo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t img" "i img";align-content:center;align-items:center;gap:4px 12px;min-height:132px;margin-bottom:16px;padding:14px 10px 14px 20px;border-radius:22px;background:radial-gradient(ellipse 55% 95% at 86% 55%,rgba(217,169,58,.22),rgba(217,169,58,0) 70%),var(--ink-2);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.ab-sec-h .ab-sec-hd.has-photo{flex:1 1 100%;margin-bottom:0}
+.ab-sec-hd.has-photo .ab-sec-t{grid-area:t;align-self:end}
+.ab-sec-hd.has-photo .ab-sec-i{grid-area:i;align-self:start;margin:0}
+.ab-sec-hd.has-photo:not(:has(.ab-sec-i)) .ab-sec-t{grid-row:1 / 3;align-self:center}
+.ab-sec-img{grid-area:img;display:block;width:auto;height:120px;max-width:300px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.ab-ico.is-photo{background:radial-gradient(circle at 50% 60%,rgba(217,169,58,.16),rgba(217,169,58,0) 70%);overflow:visible}
+.ab-ico img,.ab-sh-ico img{display:block;width:100%;height:100%;object-fit:contain}
+.ab-ico.is-photo img{transform:scale(1.16);filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.ab-row-img{display:block;width:100%;max-width:300px;height:auto;margin-top:10px}
+@media (max-width:700px){
+  .ab-sec-hd.has-photo{min-height:104px;padding:12px 6px 12px 16px;grid-template-areas:"t img" "i i"}
+  .ab-sec-hd.has-photo .ab-sec-t{align-self:center}
+  .ab-sec-hd.has-photo .ab-sec-i{padding:0 10px 4px 0}
+  .ab-sec-img{height:90px;max-width:44vw}
+}
 </style>
 </head>
 <body>
@@ -3021,7 +3039,7 @@ textarea.ab-input{min-height:88px;resize:vertical}
 
           <section class="ab-sec" id="ab-c-doener" aria-labelledby="ab-c-doener-h">
             <div class="ab-sec-h">
-              <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="spiess" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-doener-h">Döner &amp; Co.</h4><p class="ab-sec-i">Vom Spieß – mit frischem Salat und Soße</p></div></header>
+              <header class="ab-sec-hd has-photo"><h4 class="ab-sec-t" id="ab-c-doener-h">Döner &amp; Co.</h4><p class="ab-sec-i">Mit frischem Salat und Soße. Preispaare in € für Kalb / Chicken.</p><img class="ab-sec-img" src="img/karte/duerum.webp" alt="" width="464" height="256" loading="lazy" decoding="async"></header>
               <div class="ab-meat" role="group" aria-label="Preise zeigen für">
                 <button type="button" data-meat="kalb" aria-pressed="true">Kalb</button>
                 <button type="button" data-meat="chicken" aria-pressed="false">Chicken</button>
@@ -3029,61 +3047,61 @@ textarea.ab-input{min-height:88px;resize:vertical}
             </div>
             <div class="ab-forms" role="group" aria-label="Wie hättest du ihn gern?"></div>
             <ul class="ab-list ab-sorten"></ul>
-            <p class="ab-fine">Immer mit Tomaten, Gurken, Eisbergsalat und Rotkohl. Soße nach Wahl: Kräuter, Knoblauch oder Scharf. Zum Moabit Veggie (Fladenbrot und Box) gibt’s auf Wunsch Halloumi oder Falafel für je 1,00 €.</p>
+            <p class="ab-fine">Immer mit Tomaten, Gurken, Eisbergsalat und Rotkohl. Soße nach Wahl: Kräuter, Knoblauch oder Scharf. Zum Moabit Veggie (Fladenbrot und Box): Halloumi (G) +1,00 € · Falafel +1,00 €.</p>
             <p class="ab-fine"><b>Extras:</b> <span data-ab-extras></span></p>
             <p class="ab-fine ab-al-note" data-ab-fleisch-hinweis></p>
           </section>
 
           <section class="ab-sec" id="ab-c-menues" aria-labelledby="ab-c-menues-h">
-            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="menu" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-menues-h">Menüs</h4><p class="ab-sec-i"><span data-ab-menue-info></span></p></div></header>
+            <header class="ab-sec-hd has-photo"><h4 class="ab-sec-t" id="ab-c-menues-h">Menüs</h4><p class="ab-sec-i">Döner-, Dürüm- und Box-Menü mit Pommes oder Süßkartoffeln und einem Getränk (0,33 l). Preispaare für Kalb / Chicken.</p><img class="ab-sec-img" src="img/karte/menue.webp" alt="" width="520" height="260" loading="lazy" decoding="async"></header>
             <ul class="ab-list ab-menues"></ul>
             <ul class="ab-list ab-clist" data-gruppe="kids"></ul>
             <p class="ab-fine ab-al-note" data-ab-menue-hinweis></p>
           </section>
 
           <section class="ab-sec" id="ab-c-teller" aria-labelledby="ab-c-teller-h">
-            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="teller" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-teller-h">Dönerteller</h4><p class="ab-sec-i">Teller mit Pommes, Reis oder Brot – jeweils mit Salat und Soße</p></div></header>
+            <header class="ab-sec-hd has-photo"><h4 class="ab-sec-t" id="ab-c-teller-h">Dönerteller</h4><p class="ab-sec-i">Teller mit Pommes, Reis oder Brot jeweils mit Salat und Soße.</p><img class="ab-sec-img" src="img/karte/teller.webp" alt="" width="530" height="260" loading="lazy" decoding="async"></header>
             <ul class="ab-list ab-clist" data-gruppe="doenerteller"></ul>
             <div class="ab-feature"></div>
           </section>
 
           <section class="ab-sec" id="ab-c-salate" aria-labelledby="ab-c-salate-h">
-            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="salat" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-salate-h">Salate</h4><p class="ab-sec-i">Zwiebeln auf Wunsch</p></div></header>
+            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="salat" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-salate-h">Salate</h4><p class="ab-sec-i">Zwiebeln auf Wunsch.</p></div></header>
             <ul class="ab-list ab-clist" data-gruppe="salate"></ul>
           </section>
 
           <section class="ab-sec" id="ab-c-pizza" aria-labelledby="ab-c-pizza-h">
-            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="pizza" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-pizza-h">Pizza</h4><p class="ab-sec-i">Aus dem Ofen · Ø 30 cm</p></div></header>
+            <header class="ab-sec-hd has-photo"><h4 class="ab-sec-t" id="ab-c-pizza-h">Pizza</h4><p class="ab-sec-i">Aus dem Ofen · Ø 30 cm</p><img class="ab-sec-img" src="img/karte/pizza.webp" alt="" width="352" height="260" loading="lazy" decoding="async"></header>
             <ul class="ab-list ab-clist" data-gruppe="pizza"></ul>
             <p class="ab-fine" data-ab-gex="pizza"><b>Extras auf der Pizza:</b> <span></span> – im Fenster unter „Extrawünsche“.</p>
           </section>
 
           <section class="ab-sec" id="ab-c-ofen" aria-labelledby="ab-c-ofen-h">
-            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="pide" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-ofen-h">Pide, Calzone &amp; Lahmacun</h4><p class="ab-sec-i">Frisch aus dem Ofen</p></div></header>
+            <header class="ab-sec-hd has-photo"><h4 class="ab-sec-t" id="ab-c-ofen-h">Pide, Calzone &amp; Lahmacun</h4><p class="ab-sec-i">Aus dem Ofen</p><img class="ab-sec-img" src="img/karte/pide.webp" alt="" width="620" height="204" loading="lazy" decoding="async"></header>
             <div class="ab-sub-sec"><h5 class="ab-sub">Pide</h5><ul class="ab-list ab-clist" data-gruppe="pide"></ul></div>
             <div class="ab-sub-sec"><h5 class="ab-sub">Calzone</h5><ul class="ab-list ab-clist" data-gruppe="calzone"></ul></div>
             <div class="ab-sub-sec"><h5 class="ab-sub">Lahmacun</h5><ul class="ab-list ab-clist" data-gruppe="lahmacun"></ul></div>
           </section>
 
           <section class="ab-sec" id="ab-c-burger" aria-labelledby="ab-c-burger-h">
-            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="burger" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-burger-h">Burger &amp; Wraps</h4></div></header>
+            <header class="ab-sec-hd has-photo"><h4 class="ab-sec-t" id="ab-c-burger-h">Burger &amp; Wraps</h4><img class="ab-sec-img" src="img/karte/burger.webp" alt="" width="438" height="260" loading="lazy" decoding="async"></header>
             <ul class="ab-list ab-clist" data-gruppe="burger"></ul>
           </section>
 
           <section class="ab-sec" id="ab-c-keno" aria-labelledby="ab-c-keno-h">
-            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="pfanne" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-keno-h">Keno’s Spezialitäten</h4><p class="ab-sec-i">Überbacken und herzhaft</p></div></header>
+            <header class="ab-sec-hd has-photo"><h4 class="ab-sec-t" id="ab-c-keno-h">Keno’s Spezialitäten</h4><img class="ab-sec-img" src="img/karte/pfanne.webp" alt="" width="492" height="260" loading="lazy" decoding="async"></header>
             <ul class="ab-list ab-clist" data-gruppe="keno"></ul>
           </section>
 
           <section class="ab-sec" id="ab-c-snacks" aria-labelledby="ab-c-snacks-h">
-            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="pommes" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-snacks-h">Snacks &amp; Fingerfood</h4></div></header>
+            <header class="ab-sec-hd has-photo"><h4 class="ab-sec-t" id="ab-c-snacks-h">Snacks &amp; Fingerfood</h4><p class="ab-sec-i">Portionen · Fingerfood</p><img class="ab-sec-img" src="img/karte/fingerfood.webp" alt="" width="620" height="175" loading="lazy" decoding="async"></header>
             <div class="ab-sub-sec"><h5 class="ab-sub">Portionen</h5><ul class="ab-list ab-clist" data-gruppe="snacks"></ul></div>
-            <div class="ab-sub-sec"><h5 class="ab-sub">Fingerfood <small>ein Dip pro Portion inklusive</small></h5><ul class="ab-list ab-clist" data-gruppe="fingerfood"></ul>
+            <div class="ab-sub-sec"><h5 class="ab-sub">Fingerfood <small>Ein Dip pro Portion inklusive.</small></h5><ul class="ab-list ab-clist" data-gruppe="fingerfood"></ul>
               <p class="ab-fine"><b>Dips zur Wahl:</b> <span data-ab-dips></span></p></div>
           </section>
 
           <section class="ab-sec" id="ab-c-drinks" aria-labelledby="ab-c-drinks-h">
-            <header class="ab-sec-hd"><span class="ab-sec-ico" data-ico="dose" aria-hidden="true"></span><div><h4 class="ab-sec-t" id="ab-c-drinks-h">Getränke</h4><p class="ab-sec-i">Alkoholfrei · inkl. Pfand</p></div></header>
+            <header class="ab-sec-hd has-photo"><h4 class="ab-sec-t" id="ab-c-drinks-h">Getränke</h4><p class="ab-sec-i">Alkoholfrei · Alle Preise in Euro.</p><img class="ab-sec-img" src="img/karte/getraenke.webp" alt="" width="304" height="260" loading="lazy" decoding="async"></header>
             <ul class="ab-list ab-drinks" data-kind="drink"></ul>
           </section>
 
@@ -3264,49 +3282,50 @@ const CONFIG = {
     stand: 'Dezember 2026',
     // Döner & Co. – Sandwich im Bärliner Fladenbrot (D), Dürüm (DU) und Döner-Box (BX). Zwei Zahlen = [Kalb, Chicken].
     sorten: [
-      { id: 'original', nr: { sandwich: 'D1', duerum: 'DU1', box: 'BX1' }, name: 'Das Original', info: 'mit allem', al: '*A1,C,F,G,J,4,5,6,7',
+      { id: 'original', bild: 'img/karte/doener-original.webp', nr: { sandwich: 'D1', duerum: 'DU1', box: 'BX1' }, name: 'Das Original', info: 'mit allem', al: '*A1,C,F,G,J,4,5,6,7 · Kalb *15 · Chicken *I',
         sandwich: [8.50, 8.00], duerum: [9.50, 9.00], box: [8.50, 8.00] },
-      { id: 'wedding', nr: { sandwich: 'D2', duerum: 'DU2', box: 'BX2' }, name: 'Wedding', info: 'mit mehr Fleisch', al: '*A1,C,F,G,J,4,5,6,7',
+      { id: 'wedding', nr: { sandwich: 'D2', duerum: 'DU2', box: 'BX2' }, name: 'Wedding', info: 'mit mehr Fleisch', al: '*A1,C,F,G,J,4,5,6,7 · Kalb *15 · Chicken *I',
         sandwich: [9.50, 9.00], duerum: [10.50, 10.00], box: [9.50, 9.00] },
-      { id: 'kreuzberg', nr: { sandwich: 'D3', duerum: 'DU3', box: 'BX3' }, name: 'Kreuzberg', info: 'mit Weichkäse', al: 'G *A1,C,F,J,4,5,6,7',
+      { id: 'kreuzberg', bild: 'img/karte/doener-kreuzberg.webp', nr: { sandwich: 'D3', duerum: 'DU3', box: 'BX3' }, name: 'Kreuzberg', info: 'mit Weichkäse', al: 'G *A1,C,F,J,4,5,6,7 · Kalb *15 · Chicken *I',
         sandwich: [9.00, 8.50], duerum: [10.00, 9.50], box: [9.00, 8.50] },
-      { id: 'schoeneberg', nr: { sandwich: 'D4', duerum: 'DU4', box: 'BX4' }, name: 'Schöneberg', info: 'mit Grillgemüse', al: '*A1,C,F,G,J,4,5,6,7',
+      { id: 'schoeneberg', bild: 'img/karte/doener-schoeneberg.webp', nr: { sandwich: 'D4', duerum: 'DU4', box: 'BX4' }, name: 'Schöneberg', info: 'mit Grillgemüse', al: '*A1,C,F,G,J,4,5,6,7 · Kalb *15 · Chicken *I',
         sandwich: [9.00, 8.50], duerum: [9.50, 9.00], box: [9.00, 8.50] },
-      { id: 'neukoelln', nr: { sandwich: 'D5', duerum: 'DU5', box: 'BX5' }, name: 'Neukölln', info: 'mit Pommes oder Süßkartoffeln', boxInfo: 'mit Pommes, Süßkartoffeln oder Reis',
-        al: '*A1,C,F,G,J,4,5,6,7', beilage: { sandwich: ['pommes', 'suesskartoffel'], duerum: ['pommes', 'suesskartoffel'], box: ['pommes', 'suesskartoffel', 'reis'] },
+      { id: 'neukoelln', bild: 'img/karte/doener-neukoelln.webp', nr: { sandwich: 'D5', duerum: 'DU5', box: 'BX5' }, name: 'Neukölln', info: 'mit Pommes oder Süßkartoffeln', boxInfo: 'mit Pommes, Süßkartoffeln oder Reis',
+        al: '*A1,C,F,G,J,4,5,6,7 · Kalb *15 · Chicken *I', beilage: { sandwich: ['pommes', 'suesskartoffel'], duerum: ['pommes', 'suesskartoffel'], box: ['pommes', 'suesskartoffel', 'reis'] },
         sandwich: [9.50, 9.00], duerum: [10.50, 10.00], box: [9.50, 9.00] },
-      { id: 'tempelhof', nr: { sandwich: 'D6', duerum: 'DU6', box: 'BX6' }, name: 'Tempelhof', info: 'mit gemischtem Fleisch', al: '*A1,C,F,G,I,J,4,5,6,7,15',
+      { id: 'tempelhof', bild: 'img/karte/doener-tempelhof.webp', nr: { sandwich: 'D6', duerum: 'DU6', box: 'BX6' }, name: 'Tempelhof', info: 'mit gemischtem Fleisch', al: '*A1,C,F,G,I,J,4,5,6,7,15',
         sandwich: 10.00, duerum: 11.00, box: 10.00 },
-      { id: 'moabit', nr: { sandwich: 'D7', duerum: 'DU7', box: 'BX7' }, name: 'Moabit Veggie', namen: { duerum: 'Dürüm Veggie' }, info: 'ohne Fleisch', veggie: true,
+      { id: 'moabit', nr: { sandwich: 'D7', duerum: 'DU7', box: 'BX7' }, name: 'Moabit Veggie', namen: { duerum: 'Dürüm Veggie' }, veggie: true,
         dazuBei: ['sandwich', 'box'], al: '*A1,C,J,4,5', sandwich: 7.50, duerum: 8.00, box: 7.50 },
       { id: 'chilicheese', nr: { sandwich: 'D8' }, name: 'Chili Cheese Döner', info: 'Jalapeños, Weichkäse und Chili-Cheese-Soße', ohneSosse: true, al: 'G *A1',
         sandwich: 9.50 }
     ],
     fleischHinweis: 'Je nach Spieß zusätzlich: Kalb *F,G,J,6,7,15 · Chicken *F,G,I,6,7',
-    veggieDazu: [{ id: 'halloumi', name: 'Halloumi', preis: 1.00 }, { id: 'falafel', name: 'Falafel', preis: 1.00 }],   // zu Moabit Veggie (Sandwich und Box), je zzgl.
+    veggieDazu: [{ id: 'halloumi', name: 'Halloumi', al: 'G', preis: 1.00 }, { id: 'falafel', name: 'Falafel', preis: 1.00 }],   // zu Moabit Veggie (Sandwich und Box), je zzgl.
     extras: [   // E1–E4, zu Sandwich, Dürüm und Box
-      { id: 'fleisch', name: 'Extra Fleisch', preis: 1.80 },
+      { id: 'fleisch', name: 'Extra Fleisch', al: '*F,G,6,7', preis: 1.80 },
       { id: 'chilicheese', name: 'Chili Cheese', preis: 1.50 },
-      { id: 'kaese', name: 'Extra Käse', preis: 1.00 },
+      { id: 'kaese', name: 'Extra Käse', al: 'G', preis: 1.00 },
       { id: 'sosse', name: 'Soßenbecher zum Mitnehmen', preis: 1.50 }
     ],
-    teller: { nr: 'DT5', name: 'Bärliner Spezi Teller', info: 'dazu Brot, ein Getränk (0,33 l) und Ketchup/Mayonnaise', al: '*A1,C,F,G,J,4,5,6,7',
+    teller: { nr: 'DT5', name: 'Bärliner Spezi Teller', info: 'Fleisch, Salat und Soßen. Pommes, Süßkartoffeln oder Reis. Dazu Brot, ein Getränk (0,33 l) und Ketchup/Mayonnaise', al: '*A1,C,F,G,J,4,5,6,7',
       preis: [15.50, 14.50], beilage: ['pommes', 'suesskartoffel', 'reis'], getraenk: '0,33 l' },
     // Menüs: mit Pommes oder Süßkartoffeln und einem Getränk (0,33 l)
     menue: { info: 'mit Pommes oder Süßkartoffeln und einem Getränk (0,33 l)', beilage: ['pommes', 'suesskartoffel'], getraenk: '0,33 l',
       hinweis: 'Bei Menüs gelten die Kennzeichen der gewählten Speise, Beilage und des Getränks.' },
     menues: [
-      { id: 'doener', nr: 'M1', name: 'Döner-Menü', info: 'Döner im Fladenbrot', als: ['sandwich'], preis: [13.50, 12.50] },
-      { id: 'duerum', nr: 'M2', name: 'Dürüm-Menü', info: 'Dürüm', als: ['duerum'], preis: [14.50, 13.50] },
-      { id: 'box', nr: 'M3', name: 'Box-Menü', info: 'Döner-Box', als: ['box'], preis: [13.50, 12.50] },
-      { id: 'currywurst', nr: 'M4', name: 'Currywurst-Menü', info: 'mit Pommes und einem Getränk (0,33 l)', beilage: ['pommes'], al: '*A1,G,I,4,5,6', preis: 9.50 }
+      { id: 'doener', nr: 'M1', name: 'Döner-Menü', als: ['sandwich'], preis: [13.50, 12.50] },
+      { id: 'duerum', nr: 'M2', name: 'Dürüm-Menü', als: ['duerum'], preis: [14.50, 13.50] },
+      { id: 'box', nr: 'M3', name: 'Box-Menü', als: ['box'], preis: [13.50, 12.50] },
+      { id: 'currywurst', nr: 'M4', name: 'Currywurst-Menü', info: 'Mit Pommes und einem Getränk (0,33 l)', beilage: ['pommes'], al: '*A1,G,I,4,5,6', preis: 9.50 }
     ],
     // Alles Weitere: jede Gruppe steht in der Speisekarte dort, wo im HTML data-gruppe="…" steht.
     // vor: steht im Warenkorb vor dem Namen (z. B. „Pide“ + „Weichkäse“) · fleisch/sosse/salat: Auswahl wie beim Döner · wahl: Auswahl im kleinen Fenster · extras: aufpreispflichtige Extras
     dips: ['Knoblauchsoße', 'Sweet-Chili', 'BBQ', 'Curry', 'Käse-Dip', 'Sour Cream'],
+    dipsAl: { 'Knoblauchsoße': '*A1,C,J,4,5', 'Sour Cream': 'G' },
     gruppen: [
       { id: 'kids', icon: 'kids', artikel: [
-        { id: 'kids-box', nr: 'KB1', name: 'Kids-Box', info: 'Pommes, ein Getränk (0,2 l) und ein Überraschungsspielzeug', al: 'Chicken Nuggets *A1,F,6 · Dönerfleisch *F,G,6,7', preis: 7.50,
+        { id: 'kids-box', nr: 'KB1', name: 'Kids-Box', info: '4 Chicken Nuggets oder Dönerfleisch, Pommes, Capri-Sun oder Fruchtsaft (je 0,2 l) und ein Überraschungsspielzeug', al: 'Chicken Nuggets *A1,F,6 · Dönerfleisch *F,G,6,7', preis: 7.50,
           wahl: [{ key: 'inhalt', label: 'Was soll rein?', optionen: ['4 Chicken Nuggets', 'Dönerfleisch'], fehlt: 'Bitte wähl Chicken Nuggets oder Dönerfleisch.' }, { key: 'getraenk', label: 'Getränk (0,2 l)', kurz: 'Getränk', optionen: ['Capri-Sun', 'Fruchtsaft'], fehlt: 'Bitte wähl Capri-Sun oder Fruchtsaft.' }] }
       ] },
       { id: 'doenerteller', icon: 'teller', info: 'mit Salat und Soße', artikel: [
@@ -3326,10 +3345,10 @@ const CONFIG = {
         { id: 'salat-keno', nr: 'S8', name: 'Keno-Salat', info: 'Dönerfleisch, Halloumi, Jalapeños und Zwiebeln', al: 'G *F,6,7', preis: 10.00, wahl: [] }
       ] },
       { id: 'pizza', icon: 'pizza', vor: 'Pizza', extrasHinweis: 'Welche Extra-Zutat oder Wurst? Schreib’s im nächsten Schritt in die Anmerkung.', extras: [
-          { id: 'sosse', name: 'Extra Soße', preis: 1.00 },
-          { id: 'zutat', name: 'Extra Zutat', preis: 1.00 },
-          { id: 'wurst', name: 'Extra Salami oder Sucuk', preis: 1.50 },
-          { id: 'doener', name: 'Extra Dönerfleisch', preis: 2.50 }
+          { id: 'sosse', name: 'Extra Soße auf der Pizza', al: '*A1,C,J,4,5', preis: 1.00 },
+          { id: 'zutat', name: 'Extra Zutaten', preis: 1.00 },
+          { id: 'wurst', name: 'Salami, Sucuk u. Ä.', preis: 1.50 },
+          { id: 'doener', name: 'Extra Dönerfleisch', al: '*F,G,6,7', preis: 2.50 }
         ], artikel: [
         { id: 'pizza-brot', nr: 'P1', name: 'Pizzabrot', al: 'A1', preis: 5.00 },
         { id: 'pizza-margherita', nr: 'P2', name: 'Margherita', info: 'Tomatensoße und Käse', al: 'A1,G', preis: 7.00 },
@@ -3414,7 +3433,7 @@ const CONFIG = {
         { id: 'potato-wedges', nr: 'F5', name: 'Potato Wedges', info: '1 Portion', preis: 4.90 },
         { id: 'mini-fruehlingsrollen', nr: 'F6', name: 'Mini-Frühlingsrollen', info: '10 Stück', preis: 4.90 },
         { id: 'kroketten', nr: 'F7', name: 'Kroketten', info: '10 Stück', preis: 4.90 },
-        { id: 'spezialteller', nr: 'KT63', name: 'Keno’s Spezialteller', info: 'Fingerfood-Platte mit 2 Mozzarella Sticks, 4 Onion Rings, 4 Chicken Nuggets, 2 Camembert Bites, 4 Mini-Frühlingsrollen, 4 Kroketten und Potato Wedges – dazu zwei verschiedene Dips nach Wahl', al: 'G *A1,F,6', preis: 17.50,
+        { id: 'spezialteller', bild: 'img/karte/spezialteller.webp', nr: 'KT63', name: 'Keno’s Spezialteller', info: 'Fingerfood-Platte mit 2 Mozzarella Sticks, 4 Onion Rings, 4 Chicken Nuggets, 2 Camembert Bites, 4 Mini-Frühlingsrollen, 4 Kroketten und Potato Wedges – dazu zwei verschiedene Dips nach Wahl', al: 'G *A1,F,6', preis: 17.50,
           wahl: [{ key: 'dips', label: 'Deine zwei Dips', kurz: 'Dips', anzahl: 2, optionen: 'dips', fehlt: 'Bitte such dir zwei verschiedene Dips aus.' }] }
       ] }
     ],
@@ -4948,7 +4967,7 @@ function ebAb(key) {
   let toastT = 0;
   const toast = (t) => { toastEl.textContent = t; toastEl.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-on'), 2400); };
   const drin = (it) => (it.qty > 1 ? it.qty + '× ' + title(it) + ' sind drin' : title(it) + ' ist drin');
-  const ico = (k) => ICO[k] || ICO.menu;
+  const ico = (k) => (k && k.indexOf('/') >= 0 ? '<img src="' + k + '" alt="" width="200" height="200" loading="lazy" decoding="async">' : ICO[k] || ICO.menu);   // Foto aus der Karte oder Zeichnung
   const short = (n) => n.toFixed(2).replace('.', ',');
   const inCart = (fn) => S.cart.filter(fn).reduce((a, it) => a + it.qty, 0);
   const FORM_SUB = { sandwich: 'im Bärliner Fladenbrot', duerum: 'der Wrap nach Bärliner Art', box: 'alles in der Box' };
@@ -4958,7 +4977,7 @@ function ebAb(key) {
   /* ---------- Speisekarte (Schritt 1): Zeilen einmal bauen, danach nur Preise und Zähler auffrischen ---------- */
   const row = (icon, name, sub, al) => {
     const li = el('li', 'ab-row'), i = el('span', 'ab-ico'), t = el('span', 'ab-rt');
-    i.innerHTML = ico(icon); i.setAttribute('aria-hidden', 'true');
+    i.innerHTML = ico(icon); i.setAttribute('aria-hidden', 'true'); if (icon.indexOf('/') >= 0) i.classList.add('is-photo');
     t.append(el('strong', '', name), el('small', '', sub || ''));
     if (al) t.append(el('small', 'ab-al', al));
     li.append(i, t, el('b', 'ab-incart'), el('em', 'ab-rp'));
@@ -4970,6 +4989,7 @@ function ebAb(key) {
     t.append(el('strong', '', a.name));
     if (a.info) t.append(el('small', '', a.info));
     if (a.al) t.append(el('small', 'ab-al', a.al));
+    if (a.bild) { const im = el('img', 'ab-row-img'); im.src = a.bild; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; t.append(im); }
     li.append(el('span', 'ab-nr', a.nr || ''), t, el('b', 'ab-incart'), el('em', 'ab-rp', num(P.preis) ? euro(num(P.preis)) : ''));
     return li;
   };
@@ -4987,7 +5007,7 @@ function ebAb(key) {
   });
   const sortenBox = $('.ab-sorten');
   const sortenRows = SORTEN.map((x) => {
-    const li = row(SORTE_ICO[x.id] || 'spiess', x.name, x.info, x.al);
+    const li = row(x.bild || SORTE_ICO[x.id] || 'spiess', x.name, x.info, x.al);
     const b = goBtn('');
     b.addEventListener('click', () => openSheet({ p: form, s: x.id, m: meatPref }));
     li.append(b); sortenBox.append(li);
@@ -5003,7 +5023,7 @@ function ebAb(key) {
     const t = el('div', 'ab-ft');
     const sides = (T.beilage || []).map((k) => SIDE[k]).filter(Boolean);
     if (T.nr) t.append(el('span', 'ab-ft-nr', T.nr));
-    t.append(el('strong', '', T.name), el('p', '', (sides.length ? 'Mit ' + list(sides, ' oder ') + ', Fleisch vom Spieß, Salat und Soßen' : 'Fleisch vom Spieß, Salat und Soßen') + (T.info ? ' – ' + T.info : '') + '.'));
+    t.append(el('strong', '', T.name), el('p', '', T.info ? T.info + '.' : (sides.length ? 'Mit ' + list(sides, ' oder ') + ', Fleisch vom Spieß, Salat und Soßen' : 'Fleisch vom Spieß, Salat und Soßen') + '.'));
     if (T.al) t.append(el('small', 'ab-al', T.al));
     const pr = el('p', 'ab-ft-p');
     tellerBtn = el('button', 'btn btn-gold ab-ft-go', 'Bestellen'); tellerBtn.type = 'button';
@@ -5013,7 +5033,7 @@ function ebAb(key) {
   } else feature.hidden = true;
 
   /* Sparmenüs */
-  if (M.info) $('[data-ab-menue-info]').textContent = M.info;
+  if (M.info && $('[data-ab-menue-info]')) $('[data-ab-menue-info]').textContent = M.info;
   if (M.hinweis) $('[data-ab-menue-hinweis]').textContent = M.hinweis;
   const menuRows = MENUES.map((m) => {
     const p = 'menu:' + m.id, als = (m.als || []).filter((x) => FORM[x]).map((x) => FORM[x]);
@@ -5062,9 +5082,9 @@ function ebAb(key) {
       box.append(li);
     });
   });
-  if (DIPS.length) $$('[data-ab-dips]').forEach((x) => { x.textContent = DIPS.join(' · '); });
+  if (DIPS.length) $$('[data-ab-dips]').forEach((x) => { x.textContent = DIPS.map((d) => d + (K.dipsAl && K.dipsAl[d] ? ' (' + K.dipsAl[d] + ')' : '')).join(' · '); });
   if (K.fleischHinweis) $$('[data-ab-fleisch-hinweis]').forEach((x) => { x.textContent = K.fleischHinweis; });
-  if (EXTRAS.length) $$('[data-ab-extras]').forEach((x) => { x.textContent = EXTRAS.map((e) => e.name + ' ' + (num(e.preis) ? euro(num(e.preis)) : '')).join(' · '); });
+  if (EXTRAS.length) $$('[data-ab-extras]').forEach((x) => { x.textContent = EXTRAS.map((e) => e.name + ' ' + (num(e.preis) ? euro(num(e.preis)) : '') + (e.al ? ' (' + e.al + ')' : '')).join(' · '); });
   $$('[data-ab-gex]').forEach((x) => { const g = GRUPPEN.find((y) => y.id === x.dataset.abGex); x.hidden = !(g && g.extras && g.extras.length); if (!x.hidden) x.querySelector('span').textContent = named(g.extras).map((e) => e.name.replace(/ \(.*\)$/, '') + ' +' + euro(num(e.preis))).join(' · '); });
   $$('[data-ico]', dlg).forEach((x) => { x.innerHTML = ico(x.dataset.ico); });
   /* Leere Abschnitte (und ihre Knöpfe oben) ausblenden */
@@ -5330,7 +5350,7 @@ function ebAb(key) {
     $('#ab-sh-title').textContent = P.kind === 'doener' ? (n.indexOf(P.name) === 0 ? n : P.name + ' ' + n) : P.kind === 'teller' ? T.name : P.name;
     $('.ab-sh-sub', sheet).textContent = P.kind === 'doener' ? [P.form === 'box' && so.boxInfo ? so.boxInfo : so.info, FORM_SUB[P.form]].filter(Boolean).join(' · ')
       : P.kind === 'teller' ? T.info || '' : P.kind === 'gen' ? P.a.info || '' : P.m.beilage ? P.m.info || '' : [P.m.info, M.info].filter(Boolean).join(' · ');
-    $('.ab-sh-ico', sheet).innerHTML = ico(P.kind === 'doener' ? P.form : P.kind === 'teller' ? 'teller' : P.kind === 'gen' ? P.g.icon || 'menu' : P.m.als && P.m.als[0] === 'duerum' ? 'duerum' : P.m.als && P.m.als.length ? 'menu' : 'currywurst');
+    $('.ab-sh-ico', sheet).innerHTML = ico(P.kind === 'doener' ? so.bild || P.form : P.kind === 'teller' ? 'teller' : P.kind === 'gen' ? P.a.bild || P.g.icon || 'menu' : P.m.als && P.m.als[0] === 'duerum' ? 'duerum' : P.m.als && P.m.als.length ? 'menu' : 'currywurst');
     renderSheet();
     wish.open = !!wishText();
     shErr.textContent = '';
