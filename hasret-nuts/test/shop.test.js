@@ -101,6 +101,18 @@ describe('Shop', () => {
     assert.equal(nf.status, 404);
   });
 
+  it('Feinschliff der Bewegung: eingebunden, Wortband rein dekorativ, Dateien erreichbar', async () => {
+    const c = client(app.baseUrl);
+    const r = await c.get('/');
+    assert.match(r.text, /<link rel="stylesheet" href="\/assets\/motion\/flair\.css/);
+    assert.match(r.text, /<script src="\/assets\/motion\/flair\.js[^"]*" defer>/);
+    assert.match(r.text, /<div class="wordband wordband--shop" aria-hidden="true">/);
+    const css = await c.get('/assets/motion/flair.css');
+    assert.equal(css.status, 200);
+    assert.match(css.text, /prefers-reduced-motion:reduce/, 'reduzierte Bewegung berücksichtigt');
+    assert.equal((await c.get('/assets/motion/flair.js')).status, 200);
+  });
+
   it('Nuss-Bewegung: Nüsse im Intro, schwebende Nüsse rund um das Hero-Foto der Startseite', async () => {
     const c = client(app.baseUrl);
     const home = await c.get('/');

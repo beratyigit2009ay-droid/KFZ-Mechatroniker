@@ -205,13 +205,17 @@
     var dot = doc.createElement('span');    // bewegt Y (Bogen) + Größe
     outer.className = 'fly';
     dot.className = 'fly__dot';
+    var pic = window.HNFlair ? window.HNFlair.picture(from) : '';
+    if (pic) { dot.classList.add('fly__dot--img'); dot.style.backgroundImage = 'url("' + pic + '")'; }
     outer.setAttribute('aria-hidden', 'true');
     outer.style.left = x0 + 'px';
     outer.style.top = y0 + 'px';
     outer.appendChild(dot);
     doc.body.appendChild(outer);
     outer.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + dx + 'px)' }], { duration: 800, fill: 'forwards', easing: 'linear' });
-    var anim = dot.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(' + dy + 'px) scale(.4)' }], { duration: 800, fill: 'forwards', easing: 'cubic-bezier(.3, 1.4, .55, 1)' });
+    var anim = pic
+      ? dot.animate([{ transform: 'translateY(0) scale(.35)' }, { transform: 'translateY(' + (dy * .45 - 46) + 'px) scale(1) rotate(-7deg)', offset: .42 }, { transform: 'translateY(' + dy + 'px) scale(.2) rotate(8deg)' }], { duration: 800, fill: 'forwards', easing: 'ease-in-out' })
+      : dot.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(' + dy + 'px) scale(.4)' }], { duration: 800, fill: 'forwards', easing: 'cubic-bezier(.3, 1.4, .55, 1)' });
     function end() { if (outer.parentNode) outer.parentNode.removeChild(outer); fin(); }
     if (anim && anim.finished && anim.finished.then) anim.finished.then(end, end); else if (anim) anim.onfinish = end;
     setTimeout(end, 1300);
@@ -420,6 +424,7 @@
       flyToCart(btn, function () {
         setBadge(r.data.count);
         popCart();
+        if (window.HNFlair) window.HNFlair.landed(cartBtn);
         markAdded(btn);
         if (btn && btn.hasAttribute('data-buybar-buy')) markAdded($('[data-main-buy]'));
         announce(r.data.message);

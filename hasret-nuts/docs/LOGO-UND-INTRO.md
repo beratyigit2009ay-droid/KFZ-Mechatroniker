@@ -19,6 +19,8 @@ Dieses Dokument beschreibt das Hasret-Nuts-Logo als Vektorgrafik, das drehende L
 | `shared/views/partials/nuts.njk` | Nuss-Bewegung: Nüsse im Eröffnungs-Overlay (`nutsPart = 'burst'`, bindet `intro.njk` selbst ein) und schwebende Nüsse im Hero (`nutsPart = 'field'`, `nutsLayout = 'corporate' \| 'shop'`) |
 | `shared/assets/motion/nuts.css` | Nuss-Bewegung (reines CSS) |
 | `shared/assets/motion/nuts.js` | Optionale Verbesserung: leichte Parallaxe der Hero-Nüsse beim Scrollen und zur Mausposition |
+| `shared/assets/motion/flair.css`, `flair.js` | Feinschliff: Lese-Linie, Titel, Leuchttext, Bild-Vorhang, Wortband, Seitenwechsel, Warenkorb-Flug, antippbare Nüsse |
+| `shared/views/partials/wordband.njk` | Wortband (`bandLook = 'corporate' \| 'shop'`) |
 
 Alle Assets liegen unter `/assets/…`, denn `createBaseApp` bildet `/assets` auf `shared/assets` ab.
 
@@ -186,3 +188,22 @@ Wenn der Inhaber eine offizielle Vektordatei hat (SVG, AI, EPS oder PDF der Druc
 
 - Die Nachzeichnung ist ein Entwurf auf Basis einer kleinen Bilddatei. **Bitte vom Inhaber freigeben lassen** oder durch die offizielle Datei ersetzen (siehe Abschnitt 5).
 - Für die Single-File-Vorschauen gibt es eine eigenständige Kopie aller Teile (Inline-SVG, CSS, JS, ohne Nunjucks) als `inline-snippets.html` im Arbeitsordner der Logo-Erstellung.
+
+---
+
+## Feinschliff der Bewegung (`flair.css`, `flair.js`)
+
+| Effekt | Wo | Verhalten |
+|---|---|---|
+| Lese-Linie | alle Seiten | goldene Linie oben, zeigt den Scroll-Fortschritt |
+| Titel | alle `h1` | Wörter steigen nacheinander auf; auf der Startseite nach dem Intro |
+| Leuchttext | Versprechen (Corporate Hub) | Wörter hellen beim Scrollen auf, fertig vor der Bildschirmmitte |
+| Bild-Vorhang | Kacheln, große Fotos | öffnet sich einmal beim Hereinscrollen |
+| Wortband | beide Startseiten | bewegt sich nur mit dem Scrollen (kein Dauerlauf, daher keine Pause-Taste nötig) |
+| Seitenwechsel | alle Seiten | View Transitions, 0,42 s; das Produktbild wandert von der Karte zur Produktseite. Browser ohne Unterstützung wechseln normal |
+| Warenkorb-Flug | Shop | das Produktbild fliegt in den Warenkorb |
+| Nüsse | Hero | hüpfen beim Antippen und verlieren Krümel |
+
+- **Klicks haben Vorrang:** Alles ist `pointer-events:none`. Wer während eines Seitenwechsels tippt, beendet die Überblendung und trifft trotzdem.
+- **Ohne JavaScript, bei `prefers-reduced-motion: reduce` und im Druck** ist alles sofort und vollständig sichtbar.
+- **Vorschau-Dateien** (`../vorschau/`) nach Änderungen angleichen: `node scripts/vorschau-flair.js`.

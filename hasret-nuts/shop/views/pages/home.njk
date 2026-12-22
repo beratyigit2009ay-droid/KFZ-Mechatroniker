@@ -69,6 +69,8 @@
   </div>
 </section>
 
+{% set bandLook = 'shop' %}{% include "partials/wordband.njk" %}
+
 {# ---------------- Warum Hasret? ---------------- #}
 <section class="wrap story" aria-labelledby="h-story">
   {{ shop.photo({ id: 'S-02', src: '/static/img/produkte/S-02.webp', label: 'Foto S-02 · „Warum Hasret?“ · 1:1 · min. 2000 × 2000 px', ar: '1/1', alt: 'Sarma-Lokum-Scheiben und Pistazien auf einem Messingtablett', text: '[FOTO-PLATZHALTER: Eyyüp Kocas Hände richten Sarma-Lokum-Scheiben und Pistazien auf einem Messingtablett an. Perspektive: 30° seitlich, dunkler Hintergrund, warmes Seitenlicht, 1/250 s.]' }, 'story__media reveal') }}

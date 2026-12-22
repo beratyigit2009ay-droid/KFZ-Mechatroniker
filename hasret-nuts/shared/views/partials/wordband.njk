@@ -1,0 +1,11 @@
+{#-
+  Hasret Nuts – Wortband: große Sortenzeile, die sich nur mit dem Scrollen bewegt (kein Dauerlauf).
+  {% set bandLook = 'corporate' | 'shop' %}{% include "partials/wordband.njk" %}
+  Rein dekorativ (aria-hidden). Styles/Verhalten: /assets/motion/flair.css + flair.js.
+  Die Nuss-Symbole (#hnl-…) kommen aus dem Kopfzeilen-Logo.
+-#}
+<div class="wordband wordband--{{ bandLook }}" aria-hidden="true"><div class="wordband__row">
+  {%- for w in [['Sarma Lokum', 'pista'], ['Turşu', 'leaf'], ['Karadut Özü', 'hazel'], ['Pistazien', 'pista'], ['Leblebi', 'cashew'], ['Erdnüsse', 'almond']] -%}
+  <span>{{ w[0] }}</span><svg viewBox="-40 -40 80 80" focusable="false"><use href="#hnl-{{ w[1] }}"{% if w[1] == 'leaf' %} transform="translate(-31 2)"{% endif %}/></svg>
+  {%- endfor -%}
+</div></div>

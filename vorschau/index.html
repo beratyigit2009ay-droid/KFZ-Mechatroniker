@@ -1461,6 +1461,8 @@ html.hn-intro-on .nut-field{--nut-delay:1.6s}
     </div>
   </section>
 
+<div class="wordband wordband--corporate" aria-hidden="true"><div class="wordband__row"><span>Sarma Lokum</span><svg viewBox="-40 -40 80 80" focusable="false"><use href="#hnl-pista"/></svg><span>Turşu</span><svg viewBox="-40 -40 80 80" focusable="false"><use href="#hnl-leaf" transform="translate(-31 2)"/></svg><span>Karadut Özü</span><svg viewBox="-40 -40 80 80" focusable="false"><use href="#hnl-hazel"/></svg><span>Pistazien</span><svg viewBox="-40 -40 80 80" focusable="false"><use href="#hnl-pista"/></svg><span>Leblebi</span><svg viewBox="-40 -40 80 80" focusable="false"><use href="#hnl-cashew"/></svg><span>Erdnüsse</span><svg viewBox="-40 -40 80 80" focusable="false"><use href="#hnl-almond"/></svg></div></div>
+
   <section class="band--pearl" aria-labelledby="about-title">
     <div class="wrap section split">
       <div class="split__media reveal">
@@ -2948,7 +2950,10 @@ html.hn-intro-on .nut-field{--nut-delay:1.6s}
 
     function init() {
       try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
-      window.addEventListener('hashchange', function () { go(location.hash); });
+      window.addEventListener('hashchange', function () {
+        var next = function () { go(location.hash); };
+        if (window.HNFlair && resolve(location.hash).view !== current) window.HNFlair.swap(next); else next();
+      });
       doc.addEventListener('click', function (e) {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
@@ -3170,3 +3175,304 @@ html.hn-intro-on .nut-field{--nut-delay:1.6s}
   input[type="checkbox"], input[type="radio"] { min-width: 20px; min-height: 20px; }
 }
 </style>
+<!-- FLAIR:START -->
+<style>
+/* ==========================================================================
+   Hasret Nuts – Feinschliff der Bewegung (beide Websites)
+   Verhalten: flair.js (optional) · Markup: shared/views/partials/wordband.njk
+   1) Lese-Linie     goldene Linie am oberen Rand, folgt dem Scrollen
+   2) Titel          Wörter der Hauptüberschrift steigen nacheinander auf
+   3) Leuchttext     Versprechen (Corporate Hub) hellt beim Scrollen Wort für Wort auf
+   4) Bild-Vorhang   Fotos öffnen sich beim Hereinscrollen
+   5) Wortband       große Sortenzeile, bewegt sich nur mit dem Scrollen
+   6) Seitenwechsel  weiche Überblendung, Produktbild wandert von der Karte zur Seite
+   7) Warenkorb-Flug das Produktbild fliegt in den Warenkorb
+   8) Nüsse          springen beim Antippen und verlieren Krümel
+   Grundsatz: Ohne JavaScript oder mit reduzierter Bewegung ist alles sofort sichtbar.
+   Nichts hier fängt Klicks ab (pointer-events:none).
+   Doku: docs/LOGO-UND-INTRO.md
+   ========================================================================== */
+:root{--fl-gold:#C9A25C;--fl-out:cubic-bezier(.16,1,.3,1)}
+
+/* Nüsse am Hero ragen über den Rand – die Seite darf davon nicht breiter werden */
+main{overflow-x:clip}
+
+/* ---------- 1) Lese-Linie ---------- */
+.fl-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;pointer-events:none;background:var(--fl-gold);transform:scaleX(0);transform-origin:0 50%}
+
+/* ---------- 2) Titel ---------- */
+.fl-w{display:inline-block;overflow:hidden;overflow:clip;vertical-align:top;padding:.06em .08em .2em;margin:-.06em -.08em -.2em}
+.fl-w > span{display:inline-block;animation:fl-rise .95s var(--fl-out) calc(var(--fl-delay,0s) + var(--w,0) * 65ms) both}
+@keyframes fl-rise{from{transform:translateY(112%) rotate(5deg)}to{transform:none}}
+
+/* ---------- 3) Leuchttext ---------- */
+.promise{max-width:none}
+.promise__quote{max-width:21em;font-size:clamp(32px,5.2vw,78px);line-height:1.12}
+.fl-lit{opacity:calc(.22 + .78 * var(--lit,1));transition:opacity .25s linear}
+
+/* ---------- 4) Bild-Vorhang ---------- */
+.fl-veil > img{clip-path:inset(0 0 0 0);transition:clip-path 1.15s var(--fl-out) var(--fl-stagger,0ms),scale 1.5s var(--fl-out) var(--fl-stagger,0ms)}
+.fl-veil.is-veiled > img{clip-path:inset(100% 0 0 0);scale:1.16}
+
+/* ---------- 5) Wortband ---------- */
+.wordband{overflow:hidden;overflow:clip;padding:clamp(28px,5vw,64px) 0;pointer-events:none;-webkit-user-select:none;user-select:none}
+.wordband__row{display:flex;align-items:center;gap:.32em;width:max-content;font-family:var(--f-display);font-size:clamp(54px,9.5vw,148px);line-height:1.15;white-space:nowrap;transform:translate3d(calc(var(--band,0) * -22%),0,0);will-change:transform}
+.wordband__row svg{flex:none;width:.62em;height:.62em;overflow:visible;transform:rotate(calc(var(--band,0) * 420deg))}
+.wordband__row span:nth-of-type(even){color:transparent;-webkit-text-stroke:1.5px currentColor;-webkit-text-stroke-color:var(--wb-line)}
+.wordband--corporate{--wb-line:#8A6A2F;color:#0E4B3B;font-style:italic}
+.wordband--shop{--wb-line:#A9803A;color:#3B2418;background:var(--foam,#FBF6EE);font-weight:600}
+
+/* ---------- 6) Seitenwechsel ---------- */
+::view-transition{pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .site-header{view-transition-name:hn-header}
+  .gallery__img.is-active{view-transition-name:hn-product}
+  ::view-transition-group(*){animation-duration:.42s;animation-timing-function:var(--fl-out)}
+  ::view-transition-old(root){animation:fl-out .2s ease-in both}
+  ::view-transition-new(root){animation:fl-in .36s ease-out .04s both}
+  ::view-transition-group(hn-header){z-index:2}
+  ::view-transition-old(hn-product),::view-transition-new(hn-product){height:100%;object-fit:cover;border-radius:24px}
+}
+@keyframes fl-out{to{opacity:0}}
+@keyframes fl-in{from{opacity:0;transform:translateY(14px)}}
+
+/* ---------- 7) Warenkorb-Flug ---------- */
+.fly__dot--img{width:92px;height:92px;margin:-46px 0 0 -46px;border:3px solid #fff;background-size:cover;background-position:50% 55%;box-shadow:0 14px 34px rgba(59,36,24,.35)}
+.fl-ring{position:fixed;z-index:9999;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--fl-gold);pointer-events:none}
+
+/* ---------- 8) Nuss-Krümel ---------- */
+.fl-crumb{position:fixed;z-index:50;width:18px;height:18px;margin:-9px 0 0 -9px;pointer-events:none}
+.fl-crumb svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* Druckgefühl auf allen Knöpfen und Karten */
+@media (prefers-reduced-motion:no-preference){
+  .btn:active{scale:.97}
+  .card:active .m,.tile:active .tile__media{scale:.985}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .fl-progress{display:none}
+  .fl-w > span{animation:none}
+  .fl-veil > img{transition:none}
+  .fl-veil.is-veiled > img{clip-path:none;scale:1}
+  .fl-lit{opacity:1}
+  .wordband__row,.wordband__row svg{transform:none}
+}
+@media print{ .fl-progress,.wordband{display:none!important} .fl-veil > img{clip-path:none!important;scale:1!important} .fl-lit{opacity:1!important} }
+</style>
+<script>
+/* ==========================================================================
+   Hasret Nuts – Feinschliff der Bewegung (Progressive Enhancement)
+   Styles und Übersicht: flair.css · Doku: docs/LOGO-UND-INTRO.md
+   Verborgen wird nur, was unterhalb des Bildschirms liegt und dieses Skript selbst
+   wieder zeigt. Bei reduzierter Bewegung beendet sich das Skript sofort.
+   window.HNFlair (für shop.js und die Einzeldatei-Vorschau):
+     swap(fn)           Ansicht mit Überblendung wechseln
+     picture(from)      Bild-URL des Produkts zu einem Kauf-Knopf ('' = keins)
+     landed(el)         Ring am Warenkorb nach dem Flug
+   ========================================================================== */
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var api = { swap: function (fn) { fn(); }, picture: function () { return ''; }, landed: function () {} };
+  window.HNFlair = api;
+  if (reduce) return;
+
+  function $$(s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); }
+  function shown(el) { return el.getClientRects().length > 0; }
+  function vh() { return window.innerHeight || root.clientHeight; }
+  var canAnimate = typeof Element.prototype.animate === 'function';
+
+  /* Wörter eines Elements einzeln verpacken (Text und <em> bleiben, Leerzeichen auch) */
+  function splitWords(el, make) {
+    var n = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 1) { walk(c); return; }
+        if (c.nodeType !== 3 || !c.nodeValue.trim()) return;
+        var frag = doc.createDocumentFragment();
+        c.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          frag.appendChild(/^\s+$/.test(part) ? doc.createTextNode(part) : make(part, n++));
+        });
+        node.replaceChild(frag, c);
+      });
+    })(el);
+    return n;
+  }
+
+  /* ---------------- 2) Titel */
+  function introRunning() {
+    return /(^|\s)hn-intro-on(\s|$)/.test(root.className) && !/hn-intro-(skip|done)/.test(root.className) && !!doc.querySelector('[data-hn-intro]');
+  }
+  function title(delay) {
+    var h = $$('main h1').filter(shown)[0];
+    if (!h) return;
+    if (!h._flSplit) {
+      h._flSplit = true;
+      splitWords(h, function (word, i) {
+        var o = doc.createElement('span'), s = doc.createElement('span');
+        o.className = 'fl-w'; s.textContent = word; s.style.setProperty('--w', String(Math.min(i, 9)));
+        o.appendChild(s); return o;
+      });
+    }
+    h.style.setProperty('--fl-delay', delay + 's');
+    /* erneut abspielen, wenn die Ansicht wieder geöffnet wird */
+    $$('.fl-w > span', h).forEach(function (s) { s.style.animation = 'none'; });
+    void h.offsetWidth;
+    $$('.fl-w > span', h).forEach(function (s) { s.style.animation = ''; });
+  }
+
+  /* ---------------- 4) Bild-Vorhang */
+  var VEIL = '.tile__media .photo--img, .story .photo--img, .promo__media.photo--img, .page-banner, .zoom > .photo--img, .band--pearl .photo--img, .split .photo--img, .timeline__photo, .messe-teaser .photo--img, .gallery-sec .photo--img';
+  var veilIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (list) {
+    var i = 0;
+    list.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.setProperty('--fl-stagger', Math.min(i++, 4) * 90 + 'ms');
+      e.target.classList.remove('is-veiled');
+      veilIO.unobserve(e.target);
+    });
+  }, { threshold: 0.12 }) : null;
+  function veil() {
+    if (!veilIO) return;
+    $$(VEIL).forEach(function (f) {
+      if (f._flVeil || !shown(f)) return;
+      f._flVeil = true;
+      if (f.getBoundingClientRect().top < vh()) return;
+      f.classList.add('is-veiled');
+      void f.offsetWidth;
+      f.classList.add('fl-veil');
+      veilIO.observe(f);
+    });
+  }
+
+  /* ---------------- 1), 3), 5) alles, was am Scrollen hängt: ein gemeinsamer Takt */
+  var bar = doc.createElement('div');
+  bar.className = 'fl-progress'; bar.setAttribute('aria-hidden', 'true');
+  doc.body.appendChild(bar);
+  var bands = $$('.wordband__row');
+  var lit = $$('.promise__quote').map(function (q) {
+    var words = [];
+    splitWords(q, function (word) { var s = doc.createElement('span'); s.className = 'fl-lit'; s.textContent = word; words.push(s); return s; });
+    return { el: q, words: words };
+  });
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var h = vh(), max = root.scrollHeight - h;
+    bar.style.transform = 'scaleX(' + (max > 80 ? Math.min(1, Math.max(0, window.pageYOffset / max)) : 0).toFixed(4) + ')';
+    bands.forEach(function (b) {
+      if (!shown(b)) return;
+      var r = b.parentNode.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > h + 80) return;
+      b.style.setProperty('--band', ((h - r.top) / (h + r.height)).toFixed(4));
+    });
+    lit.forEach(function (q) {
+      if (!shown(q.el)) return;
+      var r = q.el.getBoundingClientRect();
+      /* beginnt, wenn der Text hereinkommt, und ist fertig, bevor er die Bildschirmmitte verlässt */
+      var p = (h * 0.86 - r.top) / (h * 0.42 + r.height * 0.35), n = q.words.length;
+      q.words.forEach(function (w, i) { w.style.setProperty('--lit', Math.min(1, Math.max(0, p * (n + 4) - i) / 4).toFixed(2)); });
+    });
+  }
+  function tick() { if (!ticking) { ticking = true; window.requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', tick);
+
+  /* ---------------- 6) Seitenwechsel */
+  function enter(delay) { title(delay); veil(); frame(); }
+  /* Angetippte Produktkarte merken: ihr Bild wandert auf die Produktseite */
+  doc.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('.card a[href]') : null;
+    $$('.card .photo').forEach(function (f) { if (f.style.viewTransitionName) f.style.viewTransitionName = ''; });
+    if (!a) return;
+    var card = a.closest('.card'), pic = card.querySelector(card.classList.contains('show-b') ? '.ib' : '.ia');
+    if (pic) pic.style.viewTransitionName = 'hn-product';
+  }, true);
+  /* Während der Überblendung liegt ein Standbild über der Seite. Wer in diesem Moment tippt,
+     soll trotzdem treffen: Überblendung sofort beenden und das Tippen weiterreichen. */
+  var running = null, skipped = 0;
+  function track(t) {
+    if (!t) return;
+    running = t;
+    function end() { if (running === t) running = null; }
+    [t.ready, t.updateCallbackDone].forEach(function (p) { if (p && p.catch) p.catch(function () {}); });
+    if (t.finished && t.finished.then) t.finished.then(end, end);
+  }
+  window.addEventListener('pagereveal', function (e) { track(e.viewTransition); });
+  if (doc.activeViewTransition) track(doc.activeViewTransition);
+  window.addEventListener('pointerdown', function () {
+    if (!running) return;
+    skipped = Date.now();
+    running.skipTransition();
+  }, true);
+  window.addEventListener('click', function (e) {
+    if (!e.isTrusted || e.target !== root || Date.now() - skipped > 700) return;
+    skipped = 0;
+    var hit = doc.elementFromPoint(e.clientX, e.clientY);
+    var el = hit && hit.closest ? hit.closest('a,button,input,select,textarea,label,summary') : null;
+    if (el) { if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.focus(); el.click(); }
+  });
+  api.swap = function (fn) {
+    if (typeof doc.startViewTransition !== 'function') { fn(); enter(0.05); return; }
+    var ran = false;
+    function run() {
+      if (ran) return;
+      ran = true;
+      $$('.card .photo').forEach(function (f) { if (f.style.viewTransitionName) f.style.viewTransitionName = ''; });
+      fn(); enter(0.12);
+    }
+    try {
+      track(doc.startViewTransition(run));
+    } catch (err) { run(); }
+  };
+
+  /* ---------------- 7) Warenkorb-Flug */
+  api.picture = function (from) {
+    var box = from && from.closest ? from.closest('.card, .pdp, [data-pdp], main') : null;
+    var img = box && (box.querySelector('.ia img') && box.classList.contains('card') ? box.querySelector('.ia img') : box.querySelector('.gallery__img.is-active img'));
+    return img ? img.currentSrc || img.src : '';
+  };
+  api.landed = function (el) {
+    if (!el || !canAnimate) return;
+    var r = el.getBoundingClientRect(), ring = doc.createElement('i');
+    if (!r.width) return;
+    ring.className = 'fl-ring'; ring.setAttribute('aria-hidden', 'true');
+    ring.style.left = r.left + r.width / 2 + 'px'; ring.style.top = r.top + r.height / 2 + 'px';
+    doc.body.appendChild(ring);
+    ring.animate([{ transform: 'scale(.5)', opacity: 1 }, { transform: 'scale(1.9)', opacity: 0 }], { duration: 620, easing: 'ease-out' }).onfinish = function () { ring.remove(); };
+  };
+
+  /* ---------------- 8) Nüsse antippen: Treffer per Abstand, damit die Nüsse keine Klicks abfangen */
+  var field = doc.querySelector('[data-nut-field]');
+  if (field && canAnimate) doc.addEventListener('click', function (e) {
+    if (!e.isTrusted || !shown(field) || (e.target.closest && e.target.closest('a,button,input,label,select,textarea'))) return;
+    $$('.nut', field).some(function (nut) {
+      var svg = nut.querySelector('svg'), use = svg && svg.querySelector('use'), r = nut.getBoundingClientRect();
+      if (!use || !r.width) return false;
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      if (Math.abs(e.clientX - cx) > r.width / 2 + 12 || Math.abs(e.clientY - cy) > r.height / 2 + 12) return false;
+      svg.animate([{ transform: 'none' }, { transform: 'translateY(-34px) rotate(200deg) scale(1.18)', offset: 0.4 }, { transform: 'translateY(0) rotate(360deg)', offset: 0.8 }, { transform: 'translateY(-5px) rotate(360deg)', offset: 0.9 }, { transform: 'rotate(360deg)' }], { duration: 900, easing: 'ease-out' });
+      for (var i = 0; i < 8; i++) crumb(svg, cx, cy, i);
+      return true;
+    });
+  });
+  function crumb(svg, x, y, i) {
+    var c = doc.createElement('i'), a = (i / 8) * Math.PI * 2, d = 46 + (i % 3) * 22;
+    c.className = 'fl-crumb'; c.setAttribute('aria-hidden', 'true');
+    c.style.left = x + 'px'; c.style.top = y + 'px';
+    c.appendChild(svg.cloneNode(true));
+    doc.body.appendChild(c);
+    var dx = Math.cos(a) * d, dy = Math.sin(a) * d - 30;
+    c.animate([{ transform: 'scale(.4)', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1) rotate(' + (i % 2 ? 160 : -160) + 'deg)', opacity: 1, offset: 0.45, easing: 'ease-in' }, { transform: 'translate(' + dx * 1.35 + 'px,' + (dy + 130) + 'px) scale(.7) rotate(' + (i % 2 ? 380 : -380) + 'deg)', opacity: 0 }], { duration: 950, easing: 'ease-out' }).onfinish = function () { c.remove(); };
+  }
+
+  /* ---------------- Start: der Titel beginnt, wenn sich die Türen der Eröffnung öffnen */
+  enter(introRunning() ? 1.15 : 0.1);
+})();
+</script>
+<!-- FLAIR:ENDE -->

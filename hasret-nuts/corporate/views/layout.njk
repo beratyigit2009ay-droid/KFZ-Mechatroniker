@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="{{ asset('/assets/motion/logo-spin.css') }}">
 <link rel="stylesheet" href="{{ asset('/assets/motion/nuts.css') }}">
 <link rel="stylesheet" href="{{ asset('/static/css/site.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/motion/flair.css') }}">
 {% if jsonLd %}
 <script type="application/ld+json" nonce="{{ nonce }}">{{ jsonLd | jsonld }}</script>
 {% endif %}
@@ -41,6 +42,7 @@
 
 <script src="{{ asset('/assets/motion/nuts.js') }}" defer></script>
 <script src="{{ asset('/static/js/site.js') }}" defer></script>
+<script src="{{ asset('/assets/motion/flair.js') }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>
